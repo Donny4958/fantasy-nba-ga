@@ -23,6 +23,7 @@ Estado: ✅ leído · 📖 por leer · 🔎 verificar cita (datos de memoria, co
 ## Sesgos cognitivos (para [[Modelo de sesgos del rival]])
 - 📖🔎 Tversky, A., Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. *Science*, 185, 1124–1131. (anclaje, disponibilidad)
 - 📖🔎 Kahneman, D., Knetsch, J. L., Thaler, R. H. (1990). Experimental tests of the endowment effect and the Coase theorem. *Journal of Political Economy*, 98(6), 1325–1348.
+- 📖🔎 Tversky, A., Kahneman, D. (1992). Advances in prospect theory: Cumulative representation of uncertainty. *Journal of Risk and Uncertainty*, 5(4), 297–323. (aversión a la pérdida ≈ 2.25 → justifica $\lambda = 2$)
 - 📖🔎 Gilovich, T., Vallone, R., Tversky, A. (1985). The hot hand in basketball: On the misperception of random sequences. *Cognitive Psychology*, 17(3), 295–314. (**recencia en basketball, ideal para NBA**)
 - 📖🔎 Miller, J. B., Sanjurjo, A. (2018). Surprised by the hot hand fallacy? A truth in the law of small numbers. *Econometrica*, 86(6), 2019–2047. (contrapunto)
 

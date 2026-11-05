@@ -20,7 +20,17 @@ $$\hat g_b = \sum_{w \ge w_c} \lambda_w \big(\hat L(T'_B,w) - \hat L(T_B,w)\big)
 Referencias completas en [[Bibliografía]].
 
 ## Parámetros y calibración
-$\theta = (r, \rho, \kappa, \eta, \text{peso de } A)$
+$\theta = (r, \rho, \kappa, \eta, a)$
+
+| Parámetro | Valor supuesto | Rango de sensibilidad | Justificación |
+|---|---|---|---|
+| $r$ | 0.3 | 0 – 1 | El rival pesa algo lo reciente, sin ignorar la proyección |
+| $\rho$ | 0.05 / sem.; 0.15 si va en los 4 últimos | 0 – 0.3 | Los que van perdiendo valoran más el presente |
+| $\kappa$ | 0.3 | 0 – 1 | Conservador: en la literatura, el precio de venta llega a ser ≈ 2× el de compra (Kahneman et al. 1990, 🔎) |
+| $\eta$ | 5 pts por jugador de diferencia | 0 – 15 | Costo de soltar a un jugador de banca |
+| $a$ | 0.1 | 0 – 0.5 | Efecto de nombre débil |
+
+Fijados en [[ADR-007 Parámetros de la instancia]].
 - **Fase teórica:** valores supuestos + análisis de sensibilidad.
 - **Fase práctica:** ajustar $\theta$ con las respuestas reales (aceptó/rechazó) vía regresión logística: $P(\text{acepta}) = \sigma(\hat g_b(\theta))$.
 

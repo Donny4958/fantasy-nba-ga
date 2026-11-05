@@ -22,7 +22,7 @@ Ronda de preguntas para cerrar la definición del problema.
 | Rival | Ve proyecciones **con sesgos** |
 
 ## Decisiones registradas
-[[ADR-003 Formato de liga]] · [[ADR-005 Conjunto de intercambios]] · [[ADR-006 Alcance fase teórica]]
+[[ADR-003 Formato de liga]] · [[ADR-005 Conjunto de intercambios]] · [[ADR-006 Alcance fase teórica]] · [[ADR-007 Parámetros de la instancia]]
 
 ## Efectos
 - [[Ficha ICC390]] reescrita (secciones 1–8).

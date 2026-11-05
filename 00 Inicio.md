@@ -30,6 +30,7 @@ tags: [moc]
 - [[ADR-004 Multiobjetivo con NSGA-II]] — propuesta
 - [[ADR-005 Conjunto de intercambios]] — aceptada
 - [[ADR-006 Alcance fase teórica]] — aceptada
+- [[ADR-007 Parámetros de la instancia]] — aceptada
 
 ## Seguimiento
 - [[Pendientes]]

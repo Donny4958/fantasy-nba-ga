@@ -1,6 +1,6 @@
 ---
 tags: [proyecto, entregable]
-estado: revisión
+estado: final (pendiente de revisión conjunta)
 plantilla: "[[assets/ICC390_ficha_en_blanco.pdf]]"
 decisiones: "[[ADR-003 Formato de liga]], [[ADR-005 Conjunto de intercambios]]"
 ---
@@ -9,7 +9,7 @@ decisiones: "[[ADR-003 Formato de liga]], [[ADR-005 Conjunto de intercambios]]"
 **Nombre:** Paul Cruz Gomez, Luis Andres Mendivil Aguilera
 **Problema elegido:** Selección de un conjunto de intercambios de jugadores en Fantasy NBA con sesgo a playoffs y modelo de percepción del rival (basado en [[Parshall 2025]]).
 
-> Supuestos fijados: liga simulada estilo **Sleeper**, **12 equipos**, **puntos H2H**, roster de **13**; hasta **3 tratos** de hasta **3 jugadores por lado**.
+> Supuestos fijados: liga simulada estilo **Sleeper**, **12 equipos**, **puntos H2H**, roster de **13**; hasta **3 tratos** de hasta **3 jugadores por lado**. Valores numéricos en [[ADR-007 Parámetros de la instancia]].
 
 ---
 
@@ -22,12 +22,13 @@ Decidir **qué intercambios proponer** (hasta 3, cada uno con un rival y hasta 3
 *¿Qué datos definen un caso particular?*
 
 - $K = 12$ rosters $T_1,\dots,T_K$ de $R = 13$ jugadores; yo soy $T_a$.
-- Elegibilidad de posiciones de cada jugador y slots titulares de la liga.
-- Vector de pesos de puntuación $\mathbf{w}$ (PTS, REB, AST, STL, BLK, TOV, 3PM, doble-doble, triple-doble, técnica; categorías por defecto de Sleeper).
+- Elegibilidad de posiciones de cada jugador. Slots titulares: PG, SG, G, SF, PF, F, C, C, UTIL, UTIL (10 titulares + 3 banca).
+- Pesos de puntuación $\mathbf{w}$ (ESPN por defecto, la misma fuente que el artículo): PTS +1, 3PM +1, FGM +2, FGA −1, FTM +1, FTA −1, REB +1, AST +2, STL +4, BLK +4, TOV −2.
 - Estadísticas proyectadas por partido de cada jugador ⇒ $p_i = \mathbf{w}^\top \mathbf{s}_i$.
-- Calendario NBA (qué días juega cada equipo) hasta el final de la temporada de fantasy; semana actual $w_c$; semanas de playoffs $W_p$.
+- Calendario NBA 2026-27 (qué días juega cada equipo). Semanas lunes–domingo: actual $w_c = 3$, última = 25, playoffs $W_p = \{23,24,25\}$ (22 mar – 11 abr 2027). Peso de playoffs $\alpha_p = 1.2$ ⇒ $\alpha_n = 0.97$.
 - Mejor agente libre por posición y día.
-- **Percepción de cada rival:** promedios de los últimos 15 días de cada jugador, ranking/ADP, lugar en la tabla y parámetros de sesgo $\theta_B = (r, \rho, \kappa, \eta)$ ([[Modelo de sesgos del rival]]).
+- **Percepción de cada rival:** promedios de los últimos 15 días de cada jugador, ranking/ADP, lugar en la tabla y sesgos $\theta = (r{=}0.3,\ \rho{=}0.05\ [0.15\text{ si va en los 4 últimos}],\ \kappa{=}0.3,\ \eta{=}5,\ a{=}0.1)$ ([[Modelo de sesgos del rival]]).
+- Castigo por riesgo $\lambda = 2$ (aversión a la pérdida).
 
 ### 3. Salida · la solución
 *¿Qué forma tiene una respuesta?*
