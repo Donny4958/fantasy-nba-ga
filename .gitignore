@@ -1,0 +1,14 @@
+# Obsidian: estado local de cada quien
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+# Sistema
+.DS_Store
+Thumbs.db
+# Futuro código
+__pycache__/
+*.pyc
+.venv/
+data/cache/
+.env
