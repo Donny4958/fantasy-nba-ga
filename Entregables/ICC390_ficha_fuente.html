@@ -3,7 +3,7 @@
 <style>
 @page { size: Letter; margin: 0.45in 0.5in 0.4in 0.5in; }
 * { box-sizing: border-box; }
-body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7.75pt; line-height: 1.27; color: #1d1d1d; margin: 0; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7.2pt; line-height: 1.22; color: #1d1d1d; margin: 0; }
 .kicker { color: #777; font-size: 7.5pt; }
 h1 { color: #2f5d43; font-size: 16pt; margin: 1px 0 4px; }
 .meta { display: flex; flex-direction: column; gap: 2px !important; font-size: 7.6pt; margin-bottom: 4px; gap: 14px; }
@@ -13,7 +13,7 @@ table { width: 100%; border-collapse: collapse; }
 td { border: 1px solid #c9d3cc; vertical-align: top; padding: 3.5px 6px; }
 td.l { width: 21%; background: #e8efe9; }
 td.l b { font-size: 8pt; display: block; margin-bottom: 1px; }
-td.l i { font-style: normal; color: #6a6a6a; font-size: 6.9pt; line-height: 1.2; display: block; }
+td.l i { font-style: normal; color: #6a6a6a; font-size: 7.2pt; line-height: 1.22; display: block; }
 p { margin: 0 0 2px; }
 ul { margin: 0 0 1px; padding-left: 11px; }
 li { margin: 0; }
@@ -46,7 +46,7 @@ li { margin: 0; }
 <li><b>Realista</b> (K = 12, R = 13, m = 3, k = 3): s = 13 + 78 + 286 = 377 ⇒ N<sub>1</sub> = 11·377² = 1,563,419 ⇒ |Ω| ≈ <b>6.4 × 10<sup>16</sup></b> (exacto: 63,698,426,461,456,787).</li></ul></td></tr>
 
 <tr><td class="l"><b>5. Función objetivo</b><i>Qué se optimiza, cómo se calcula y cuánto cuesta.</i></td>
-<td><p><b>Dos objetivos a maximizar</b>. Puntos de un roster: S(R) = Σ<sub>días</sub> L(R, d), donde L(R, d) es la mejor asignación jugador → slot de quienes juegan el día d (problema de asignación); las semanas de playoffs pesan 1.2 y las demás 0.97. g(τ) = cambio en mis puntos con solo τ aplicado; G(S) = cambio con los tratos de S aplicados juntos.</p>
+<td><p><b>Dos objetivos, ambos a maximizar</b> (signo +: más es mejor). Puntos de un roster: S(R) = Σ<sub>días</sub> L(R, d), donde L(R, d) es la mejor asignación jugador → slot de quienes juegan el día d (problema de asignación); las semanas de playoffs pesan 1.2 y las demás 0.97. g(τ) = cambio en mis puntos con solo τ aplicado; G(S) = cambio con los tratos de S aplicados juntos.</p>
 <p class="f">f<sub>1</sub>(𝒳) = Σ<sub>j</sub> g(τ<sub>j</sub>) − λ · Σ<sub>S ⊆ 𝒳, |S| ≥ 2</sub> max(0, −G(S)),  λ = 2<br>f<sub>2</sub>(𝒳) = min<sub>j</sub> ĝ<sub>B<sub>j</sub></sub>(τ<sub>j</sub>)</p>
 <p>f<sub>1</sub>: suma de mis ganancias menos el doble de los <b>riesgos</b> (combinaciones de tratos aceptados que me dejan peor que antes; λ = 2 por aversión a la pérdida). f<sub>2</sub>: ganancia que <b>cree</b> el rival menos convencido, con su proyección sesgada (recencia, urgencia, dotación, cantidad, fama). Se busca el <b>frente de Pareto</b>.</p>
 <p><b>Costo:</b> con n = 3, ≈ 7 evaluaciones de roster (3 tratos sueltos, cacheables, + 4 combinaciones) y 3 percepciones de rival; cada una ≈ 155 asignaciones diarias de ≤ 13 × 10 ⇒ ≈ 1,500 asignaciones pequeñas por solución (del orden de milisegundos; se medirá).</p></td></tr>
@@ -56,13 +56,15 @@ li { margin: 0; }
 <li><b>Blandas, con dominancia con restricciones:</b> cada trato me da ganancia, g(τ<sub>j</sub>) &gt; 0; cada rival cree ganar, f<sub>2</sub> &gt; 0. Se pueden violar, pero la solución factible siempre domina a la infactible.</li></ul></td></tr>
 
 <tr><td class="l"><b>7. Línea base</b><i>El método más tonto y la mejor alternativa del dominio.</i></td>
-<td><p><b>Más tonto:</b> (a) <b>aleatorio</b>: muestrear conjuntos válidos y quedarse con los no dominados; (b) <b>voraz</b>: ordenar los 1,859 cambios 1 × 1 por ganancia y tomar los 3 mejores compatibles con f<sub>2</sub> &gt; 0.</p>
-<p><b>Mejor alternativa conocida:</b> el GA de <b>Parshall, Ali y Zimmerman (2025)</b>, el único método publicado para intercambios multi-jugador: busca un solo trato con costo escalar c = −(α g<sup>w</sup> + β g<sub>b</sub> − γ |g<sup>w</sup> − g<sub>b</sub>|) y pesos a mano. Comparación por hipervolumen del frente y mejor f<sub>1</sub> con f<sub>2</sub> &gt; 0 (resultados: por medir).</p></td></tr>
+<td><p><b>Más tonto:</b> <b>aleatorio</b>: muestrear conjuntos válidos con el mismo número de evaluaciones y quedarse con los no dominados.</p>
+<p><b>Heurística del dominio:</b> la <b>tabla de valor de intercambio</b> (<i>trade value chart</i>) que usan los analizadores de trades de los sitios de fantasy (p. ej. FantasySP, FantasyPros): cada jugador tiene un valor fijo y un trato es "justo" si los valores sumados se parecen. Línea base voraz: proponer los 3 tratos con mayor ganancia en valor de tabla cuya diferencia para el rival sea ≥ 0.</p>
+<p><b>Mejor alternativa publicada:</b> el GA de <b>Parshall, Ali y Zimmerman (2025)</b>, arXiv:2511.17535: busca un solo trato con costo escalar c = −(α g<sup>w</sup> + β g<sub>b</sub> − γ |g<sup>w</sup> − g<sub>b</sub>|) y pesos a mano. Hay que ganarles a las tres.</p></td></tr>
 
 <tr><td class="l"><b>8. ¿Conviene un evolutivo?</b><i>Las tres comprobaciones.</i></td>
-<td><ul><li><span class="ok">① ¿Es imposible enumerar?</span> Sí: ≈ 6.4 × 10<sup>16</sup> soluciones; a un millón por segundo serían ≈ 2,000 años.</li>
-<li><span class="ok">② ¿No hay un método exacto práctico?</span> Sin el riesgo sería "evaluar cada trato + empaquetar 3 disjuntos". El término de riesgo depende de las <b>combinaciones</b>, así que el problema no se parte, y además se pide un <b>frente de Pareto</b>, no un óptimo.</li>
-<li><span class="ok">③ ¿Evaluar es barato para muchas evaluaciones?</span> Sí: ≈ 1,500 asignaciones pequeñas por solución (ms), con caché de tratos sueltos; miles de generaciones son viables. Se usará <b>NSGA-II</b>.</li></ul></td></tr>
+<td><ul><li><span class="ok">① Enumerar no cabe — SÍ se cumple.</span> |Ω| ≈ 6.4 × 10<sup>16</sup> (casilla 4); a 10<sup>6</sup> soluciones/s serían ≈ 2,000 años.</li>
+<li><span class="ok">② No hay método exacto práctico — SÍ se cumple.</span> <b>Programación lineal entera:</b> elegir tratos disjuntos es un empaquetamiento (variables x<sub>τ</sub> ∈ {0,1}), pero el término de riesgo y los dos objetivos dependen de <b>combinaciones</b>: G(S) se obtiene resolviendo alineaciones de ~155 días y no es lineal en x, así que habría que precalcular una variable por par y trío (≈ 6 × 10<sup>11</sup> pares, 6 × 10<sup>16</sup> tríos) y además resolver un ILP por cada punto del frente (ε-restricción). <b>Programación dinámica:</b> no hay subestructura óptima; el valor de un trato depende de los otros a través de la alineación, y el estado sería el roster completo. <b>Fórmula cerrada:</b> no existe; L(R, d) ya es un problema de optimización.</li>
+<li><span class="ok">③ No se resuelve con un método clásico del dominio — SÍ se cumple.</span> La tabla de valor <b>evalúa</b> un trato dado pero no lo <b>construye</b>; además es aditiva y fija: ignora slots, calendario, playoffs, bajas, interacciones entre tratos y la percepción de cada rival. El único método publicado para generar tratos (Parshall 2025) es, a su vez, un algoritmo genético.</li></ul>
+<p><b>Veredicto:</b> no hay camino exacto practicable ⇒ se justifica un evolutivo multiobjetivo (<b>NSGA-II</b>); cada evaluación cuesta ≈ 1,500 asignaciones pequeñas (ms) y es cacheable.</p></td></tr>
 </table>
 <div class="foot">Supuestos: liga simulada estilo Sleeper, puntos H2H; temporada NBA 2026-27 (20 oct 2026 – 11 abr 2027); semanas lunes–domingo. θ y λ son supuestos con análisis de sensibilidad.</div>
 </body></html>

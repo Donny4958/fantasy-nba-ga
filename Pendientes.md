@@ -3,6 +3,11 @@ tags: [seguimiento]
 ---
 # Pendientes
 
+## Entregas (ver `assets/instrucciones_propuesta_ICC390.txt`)
+- [x] Entregable 1: `Entregables/ICC390_ficha_Cruz_Mendivil.pdf` (una cuartilla; casilla 8 con las 3 comprobaciones)
+- [ ] Entregable 2: `ICC390_propuesta_Cruz_Mendivil.pdf`, presentación de 13 láminas sobre la plantilla del curso (falta la plantilla)
+- [ ] Fecha de entrega de los dos archivos: **9 nov 2026, 12:00 pm**. Presentación: **11 nov**
+
 ## Para cerrar la ficha
 - [x] Poner nombres en la [[Ficha ICC390]] y en los ADR
 - [ ] Revisar juntos la ficha (ya en `estado: final`) y pasarla al formato PDF de la plantilla

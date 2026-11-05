@@ -1,0 +1,133 @@
+Antes de programar nada, cada equipo propone el problema que quiere resolver con cómputo evolutivo. La propuesta son dos entregables que cuentan la misma historia: la ficha de especificación, donde queda por escrito, y la presentación, donde la defienden ante el grupo.
+
+Esto no es el reporte del proyecto: todavía no hay implementación y no se esperan resultados. Lo que se juzga es si el problema sirve para este método y si el diseño que proponen tiene sentido. No empiecen a programar hasta que su propuesta esté autorizada.
+
+Entregable 1 · La ficha de especificación (el documento)
+Es la misma ficha de ocho casillas que llenaron al inicio del curso, ahora con su problema y completa. Llénenla primero: la presentación se arma encima de ella, y un equipo que no puede llenar las ocho casillas todavía no entendió su problema.
+
+El problema — en una frase y sin jerga. Qué hay que decidir, no qué hay que calcular.
+Entrada · la instancia — qué datos definen un caso particular, y qué no es entrada porque es parte del problema.
+Salida · la solución — qué forma tiene una respuesta: permutación, subconjunto, asignación, vector de parámetros. El valor no es la solución.
+Espacio de búsqueda — la fórmula, y el número para una instancia chica y una realista.
+Función objetivo — qué número se minimiza o se maximiza, cómo se calcula, y qué cuesta evaluarlo.
+Restricciones — qué hace inválida a una solución, y si se pueden violar con penalización. Si no hay, se escribe «ninguna» y por qué.
+Línea base — el método más tonto que puedan programar, y la mejor alternativa conocida del dominio. A las dos tendrán que ganarles.
+¿Conviene un evolutivo? — las tres comprobaciones que se describen abajo. (Lo que decide la autorización)
+Formato: una cuartilla, en PDF, nombrada ICC390_ficha_[apellidos].pdf. Pueden usar la ficha entregada anteriormente.
+
+Entregable 2 · La presentación
+10 minutos: 7 de exposición y 3 de preguntas. Se arma sobre la plantilla que acompaña esta entrada, que ya trae una lámina por casilla más el diseño propuesto, el plan de experimentos y los riesgos.
+
+Las trece láminas de contenido se quedan todas, incluso las que no apliquen a su problema — en ese caso la lámina dice en una línea por qué no aplica. Reemplacen todo lo que esté [entre corchetes], y borren la lámina de instrucciones y las notas del orador antes de entregar.
+
+La presentación agrega a la ficha tres cosas que la ficha no pide: cómo proponen representar una solución (con un individuo de ejemplo escrito tal cual), qué operadores proponen y por qué ésos dada esa representación, y el plan de experimentos.
+
+Formato: PDF, nombrada ICC390_propuesta_[apellidos].pdf.
+
+Lo que decide la autorización
+Un algoritmo evolutivo sólo se justifica cuando no hay un camino exacto practicable. La casilla 8 —en la ficha y en su lámina— tiene que demostrar que no lo hay, con las tres comprobaciones hechas:
+
+Enumerar no cabe. El tamaño del espacio a escala realista, con fórmula y número.
+No hay método exacto práctico. Cuál revisaron —programación dinámica, lineal entera, una fórmula cerrada— y por qué no sirve a ese tamaño.
+No se puede derivar ni resolver con un método clásico del dominio. Por qué.
+Si al hacer esas comprobaciones encuentran que sí existe un método exacto practicable, el problema no es candidato: cambien de instancia o de problema antes de presentar. Una propuesta que llega sin esta verificación se regresa sin calificar.
+
+Fechas y condiciones
+
+
+Se valorarán dos intentos, el primero al finalizar la clase de hoy y el segundo el dia de la presentación [11 de noviembre]. Por lo que deben tener dos entregas cada equipo. Los equipos pueden ser de hasta 4 personas. Entre mas personas la revisión será mas estricta.
+
+
+
+Entrega de los dos archivos:  Presentación y ficha el 9 de Noviembre hasta las 12:00 pm. El orden de los equipos se sortea al inicio de la sesión, así que todos llegan listos.
+
+Lo que se evalúa (100 puntos)
+   Criterio
+
+ Dónde se ve
+
+ Qué se busca
+
+ Puntos
+
+   Problema, entrada y salida
+
+ Ficha 1–3 · láminas 3–5
+
+ Que un compañero de otra carrera entienda el problema. Que la salida sea la solución y no su valor.
+
+ 20
+
+   Tamaño del espacio
+
+ Ficha 4 · lámina 6
+
+ Fórmula y números, para una instancia chica y una realista.
+
+ 10
+
+   Objetivo y restricciones
+
+ Ficha 5–6 · láminas 7–8
+
+ Cómo se calcula el número que se optimiza, con qué signo, y qué vuelve inválida a una solución.
+
+ 10
+
+   Justificación del método
+
+ Ficha 8 · lámina 9
+
+ Las tres comprobaciones, hechas y presentadas.
+
+ 20
+
+   Diseño propuesto
+
+ Láminas 10–11
+
+ Representación concreta con un individuo de ejemplo. Operadores compatibles con ella, y la razón de cada uno.
+
+ 15
+
+   Línea base y plan
+
+ Ficha 7 · láminas 12–13
+
+ Contra qué se van a medir —incluida la heurística del dominio, no sólo el azar—, con qué presupuesto, cuántas corridas, y qué contará como éxito, fijado de antemano.
+
+ 15
+
+   Presentación
+
+ En clase
+
+ Diez minutos cumplidos, láminas legibles, todos exponen, y respuestas a las preguntas.
+
+ 10
+
+   Resultado de la revisión
+Autorizada. Pueden empezar a implementar.
+Autorizada con cambios. Hay observaciones que corregir y el equipo sigue adelante.
+Se regresa. Falta la verificación de la casilla 8, o el problema no es candidato. Se vuelve a presentar a la siguiete clase.
+Antes de entregar, revise
+La ficha
+
+Las ocho casillas están llenas e identificadas.
+La casilla 3 describe un objeto, no un número.
+La casilla 4 trae la fórmula y el número a escala realista.
+La casilla 7 nombra una heurística del dominio, no sólo el azar.
+La presentación
+
+Ninguna lámina tiene todavía texto [entre corchetes].
+La lámina de la casilla 8 trae las tres comprobaciones, cada una con su veredicto.
+La lámina de representación muestra un individuo de ejemplo escrito tal cual.
+El criterio de éxito está fijado antes de correr nada.
+Borraron la lámina «Cómo usar esta plantilla» y las notas del orador.
+Lo que dice la presentación coincide con lo que dice la ficha.
+Nota importante
+Pueden usar bibliotecas, lecturas y asistentes para preparar la propuesta, y pueden discutir el problema con otros equipos. En el turno de preguntas se les va a preguntar por decisiones concretas de su propuesta, y hay que poder explicarlas. Cite cualquier fuente de la que hayan tomado el problema, la instancia o la heurística del dominio.
+
+
+
+Es necesario que se apeguen a los solicitado ya que cualqueir omisión será objeto de pérdida de puntos. (Y aun más para equipos de 4).

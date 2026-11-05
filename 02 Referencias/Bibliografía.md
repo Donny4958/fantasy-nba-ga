@@ -17,6 +17,10 @@ Estado: ✅ leído · 📖 por leer · 🔎 verificar cita (datos de memoria, co
 - 📖🔎 Blank, J., Deb, K. (2020). pymoo: Multi-objective optimization in Python. *IEEE Access*, 8, 89497–89509.
 - 📖🔎 Fortin, F.-A. et al. (2012). DEAP: Evolutionary algorithms made easy. *JMLR*, 13, 2171–2175.
 
+## Heurística del dominio (casilla 7)
+- ✅ FantasySP — *Fantasy Basketball Trade Value Chart*: valores por jugador que alimentan su Trade Analyzer. https://fantasysp.com/trade-value-chart/nba/ALL (consultado 2026-11-04)
+- 📖 FantasyPros — *Fantasy Basketball Trade Value Chart* (artículos semanales). https://www.fantasypros.com/2021/11/week-4-fantasy-basketball-trade-value-chart
+
 ## Optimización de la alineación
 - 📖🔎 Kuhn, H. W. (1955). The Hungarian method for the assignment problem. *Naval Research Logistics Quarterly*, 2, 83–97.
 
