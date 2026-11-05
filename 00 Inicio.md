@@ -9,6 +9,7 @@ tags: [moc]
 - [[Contexto del proyecto]]
 - [[Viabilidad]] ← ¿es posible? (respuesta: sí, con alcance acotado)
 - [[Ficha ICC390]] ← entregable
+- [[Ficha ICC390 explicada]] ← misma ficha en términos simples
 
 ## Teoría
 - [[NFL vs NBA]]
