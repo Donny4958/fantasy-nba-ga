@@ -5,7 +5,7 @@ estado: revisión
 # Contexto del proyecto
 
 **Curso:** ICC390 · Cómputo Evolutivo — proyecto final
-**Integrantes:** Paul Cruz Gómez, Luis Andrés Mendivil Aguilera
+**Integrantes:** Paul Cruz Gomez, Luis Andres Mendivil Aguilera
 **Artículo base:** [[Parshall 2025]] — arXiv:2511.17535
 
 ## Idea en una frase
