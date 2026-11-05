@@ -26,9 +26,11 @@ tags: [moc]
 ## Decisiones
 - [[ADR-001 Deporte NBA]] — aceptada
 - [[ADR-002 Repositorio y Obsidian]] — aceptada
-- [[ADR-003 Formato de liga]] — **pendiente**
+- [[ADR-003 Formato de liga]] — aceptada (Sleeper, puntos, 12 equipos, simulación)
 - [[ADR-004 Multiobjetivo con NSGA-II]] — propuesta
+- [[ADR-005 Conjunto de intercambios]] — aceptada
+- [[ADR-006 Alcance fase teórica]] — aceptada
 
 ## Seguimiento
 - [[Pendientes]]
-- Bitácora: [[2026-11-04]]
+- Bitácora: [[2026-11-04]] · [[2026-11-04 sesión de preguntas]]

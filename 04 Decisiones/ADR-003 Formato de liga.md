@@ -1,31 +1,29 @@
 ---
 tags: [decision]
-estado: pendiente
+estado: aceptada
 fecha: 2026-11-04
-decidieron:
+decidieron: (nombre 1), (nombre 2)
 ---
-# ADR-003 — Formato de la liga de prueba
+# ADR-003 — Formato de la liga
 
 ## Contexto
-La función objetivo depende del formato. Hay que fijarlo antes de cerrar la [[Ficha ICC390]].
-
-## Opciones
-| Opción | Pros | Contras |
-|---|---|---|
-| **A. Puntos H2H (ESPN default)** | Objetivo escalar directo, igual al artículo | Menos común en ligas "serias" |
-| B. Categorías H2H 9-cat | Más común; objetivo naturalmente multiobjetivo | FG%/FT% no aditivos; z-scores; más complejo |
-| C. Ambos (puntos primero, categorías como extensión) | Alcance escalonado | Más trabajo |
-
-## Datos que necesitamos de la liga real
-- [ ] Plataforma (ESPN / Yahoo) y `league_id`
-- [ ] Número de equipos
-- [ ] Tamaño de roster, slots titulares, IR, límite de C
-- [ ] Puntos o categorías (y cuáles)
-- [ ] Semanas de playoffs de fantasy
-- [ ] Fecha límite de intercambios y si hay veto
-
-## Recomendación
-**C**: puntos para la formulación base y la ficha; categorías como extensión.
+La función objetivo depende del formato. Había que fijarlo para cerrar la [[Ficha ICC390]].
 
 ## Decisión
-_(pendiente)_
+| Aspecto | Valor |
+|---|---|
+| Liga | **Simulada** (no hay liga real; no se proponen tratos a humanos) |
+| Plataforma de referencia | **Sleeper**; los cambios se aplican **a mano** |
+| Puntuación | **Puntos H2H** |
+| Equipos | **12** |
+| Roster | 13 (supuesto; Sleeper lo hace configurable) |
+| Pesos de puntuación | **Parámetro $\mathbf{w}$ de la instancia**. Sleeper marca como default: puntos, rebote, asistencia, robo, tapón, pérdida, doble-doble, triple-doble, falta técnica y triples, pero no publica los valores |
+
+## Consecuencias
+- (+) Objetivo escalar por jugador, igual que el artículo.
+- (+) Sin humanos: no hay riesgos de veto ni éticos en esta fase.
+- (−) El modelo de sesgos **no se puede calibrar** con aceptaciones reales; los parámetros $\theta$ serán supuestos + análisis de sensibilidad.
+- Validación y generación de rosters: **fuera de alcance** mientras estemos en la fase de definición ([[ADR-006 Alcance fase teórica]]).
+
+## Historial
+- 2026-11-04: pendiente → aceptada (sesión de preguntas).

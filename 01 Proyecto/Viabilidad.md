@@ -5,6 +5,8 @@ fecha: 2026-11-04
 ---
 # ¿Es posible? — Análisis de viabilidad
 
+> **Actualización 2026-11-04:** la liga será **simulada** (estilo Sleeper, puntos, 12 equipos). Las secciones 1 (fuentes de ESPN) y 4 (ligas reales) quedan como referencia: no hay prueba con humanos ([[ADR-003 Formato de liga]]). La solución ahora es un **conjunto** de tratos, con un espacio de ≈ 6.4 × 10¹⁶; esto cambia la sección 2 ([[ADR-005 Conjunto de intercambios]]).
+
 **Veredicto: SÍ es viable**, siempre que se fije el formato de liga pronto ([[ADR-003 Formato de liga]]) y se acepte que la prueba en ligas reales será **exploratoria** (pocas observaciones), no estadísticamente concluyente.
 
 ## 1. Datos — ✅ viable

@@ -3,20 +3,22 @@ tags: [seguimiento]
 ---
 # Pendientes
 
-## Bloqueantes
-- [ ] Conseguir los datos de la liga real y cerrar [[ADR-003 Formato de liga]]
+## Para cerrar la ficha
 - [ ] Poner nombres en la [[Ficha ICC390]] y en los ADR
+- [ ] Revisar juntos la ficha y pasarla a `estado: final`
+- [ ] Decidir cómo defender la sección 8 frente a la alternativa "evaluar todo + empaquetamiento" ([[ADR-005 Conjunto de intercambios]])
+- [ ] Fijar los slots titulares de la liga simulada (p. ej. PG, SG, SF, PF, C, G, F, UTIL×2) y el horizonte (semanas de playoffs $W_p$)
+- [ ] Elegir valores supuestos para los pesos $\mathbf{w}$ de puntuación
+- [ ] Fijar los valores iniciales de $\theta$ en [[Modelo de sesgos del rival]] (solo valores supuestos, sin calibrar)
 
 ## Teoría
-- [ ] Revisar y pasar la [[Ficha ICC390]] a `estado: final`
-- [ ] Derivar $|\Omega|$ para cadenas de 3 equipos ([[Formulación matemática#Espacio de búsqueda]])
-- [ ] Fijar valores iniciales de $\theta$ en [[Modelo de sesgos del rival]] y justificar cada uno
-- [ ] Leer Deb et al. 2002 y escribir nota de referencia
-- [ ] Verificar citas 🔎 de la [[Bibliografía]]
-- [ ] Buscar literatura sobre modelado de oponentes / aceptación de ofertas
+- [ ] Leer Deb et al. 2002 y escribir su nota de referencia
+- [ ] Verificar las citas marcadas 🔎 en la [[Bibliografía]]
+- [ ] Buscar literatura sobre empaquetamiento de conjuntos (*set packing*) y sobre modelado de oponentes
 - [ ] Aprobar o rechazar [[ADR-004 Multiobjetivo con NSGA-II]]
 
-## Preparación para la fase 2
-- [ ] Leer el código del artículo (GitHub) y anotar qué se reutiliza
-- [ ] Probar `espn-api` con la liga (solo lectura)
-- [ ] Medir tiempo de evaluación de un intercambio (resuelve la duda del oráculo exhaustivo)
+## Después de la ficha ([[ADR-006 Alcance fase teórica]])
+- [ ] Generación de los rosters simulados
+- [ ] Estrategia de validación
+- [ ] Alcance final de las mejoras
+- [ ] Confirmar las fechas de entrega con el profesor
