@@ -37,14 +37,17 @@ $T'_a = (T_a \setminus P_a) \cup P_b$, $T'_B = (T_B \setminus P_b) \cup P_a$, se
 ## Problema (versión vigente: conjunto de tratos, [[ADR-005 Conjunto de intercambios]])
 Solución $\mathcal{X} = \{\tau_1,\dots,\tau_n\}$, $1 \le n \le k = 3$, $\tau_j = (B_j, P_a^j, P_b^j)$.
 
-$$\max_{\mathcal{X}}\ \Big(f_1, f_2\Big) = \Big(\sum_{j} g_a^w(\tau_j),\ \min_j \hat g_{B_j}(\tau_j)\Big)$$
+$$f_1(\mathcal{X}) = \sum_{j} g_a^w(\tau_j) - \lambda \sum_{S \subseteq \mathcal{X},\, |S|\ge2} \max\big(0, -G_a^w(S)\big),\quad \lambda = 2$$
+$$f_2(\mathcal{X}) = \min_j \hat g_{B_j}(\tau_j)$$
+$$\max_{\mathcal{X}}\ \big(f_1, f_2\big)$$
+$G_a^w(S)$: ganancia ponderada a playoffs con los tratos de $S$ aplicados juntos ($T_a$ menos todos los $P_a^j$, más todos los $P_b^j$ de $S$, con reparación).
 s.a.
 - $1 \le |P_a^j|, |P_b^j| \le m = 3$
 - $P_a^i \cap P_a^j = \varnothing$ para $i \ne j$; si $B_i = B_j$, también $P_b^i \cap P_b^j = \varnothing$
 - roster válido tras cada trato (bajas por reparación, sin tocar jugadores de otros tratos)
 - $g_a^w(\tau_j) > 0\ \forall j$, $\ f_2 > 0$
 
-Cada $g_a^w(\tau_j)$ se calcula aplicando **solo** $\tau_j$ a $T_a$ (supuesto de independencia).
+Cada $g_a^w(\tau_j)$ se calcula aplicando **solo** $\tau_j$ a $T_a$. El término de riesgo captura las interacciones entre tratos.
 
 ### Versión de un solo trato (artículo)
 $$\max_{(B,P_a,P_b)}\ \big(g_a^w,\ \hat g_b\big)\quad \text{s.a.}\ 1 \le |P_a|,|P_b| \le m,\ g_a > 0,\ \hat g_b > 0$$

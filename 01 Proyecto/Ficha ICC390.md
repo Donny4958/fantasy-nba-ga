@@ -58,9 +58,12 @@ Conjuntos: todas las colecciones de $n \le k$ tratos con **jugadores disjuntos**
 Puntaje de un roster: $S(R) = \sum_{d} L(R,d)$, con $L(R,d)$ = mejor asignación de los jugadores que juegan el día $d$ a los slots.
 Ganancia de **un** trato, aplicado solo, sobre mi roster actual: $g_a^w(\tau)$ con peso $\alpha_p$ en semanas de playoffs ([[Formulación matemática]]).
 
+Ganancia de un **subconjunto** $S \subseteq \mathcal{X}$ de tratos aplicados juntos: $G_a^w(S)$ (si solo esos rivales aceptan).
+
 **Biobjetivo** (maximizar ambos):
-$$f_1(\mathcal{X}) = \sum_{j=1}^{n} g_a^w(\tau_j) \qquad\qquad f_2(\mathcal{X}) = \min_{j}\ \hat g_{B_j}(\tau_j)$$
-- $f_1$: **suma** de mis ganancias, cada trato evaluado por separado.
+$$f_1(\mathcal{X}) = \underbrace{\sum_{j=1}^{n} g_a^w(\tau_j)}_{\text{positivos}} \;-\; \lambda \underbrace{\sum_{\substack{S \subseteq \mathcal{X},\ |S| \ge 2}} \max\!\big(0,\ -G_a^w(S)\big)}_{\text{riesgos}},\qquad \lambda = 2$$
+$$f_2(\mathcal{X}) = \min_{j}\ \hat g_{B_j}(\tau_j)$$
+- $f_1$: **suma** de mis ganancias por trato **menos el doble de los riesgos**. Un riesgo es una combinación de tratos aceptados que me deja **peor que antes**, por ejemplo cuando un trato me quita a mi único pívot y el que me traía otro es rechazado.
 - $f_2$: el trato **menos atractivo** para su rival, según su valor percibido con sesgos (recencia, urgencia, dotación, anclaje).
 
 ### 6. Restricciones
@@ -87,6 +90,4 @@ Qué da: _por medir en la fase de implementación_ (métrica: hipervolumen del f
 ### 8. ¿Conviene un evolutivo?
 *¿Hay algoritmo exacto práctico? ¿Cuánto cuesta evaluar? Dos renglones.*
 
-Con ~6 × 10¹⁶ conjuntos no hay enumeración práctica, y cada trato cuesta ~300 asignaciones diarias más el modelo de percepción de su rival. Como la salida buscada es un **frente de Pareto** entre mi ganancia y la del rival, con restricciones de disjuntez, un evolutivo multiobjetivo (NSGA-II) es la opción natural.
-
-> Nota para la defensa: como $f_1$ es una suma de tratos independientes, existe la alternativa exacta "evaluar los 1.56 M tratos + empaquetamiento de ≤3 disjuntos". Ver [[ADR-005 Conjunto de intercambios]].
+Con ~6 × 10¹⁶ conjuntos no hay enumeración práctica. Además, el castigo por riesgo obliga a evaluar cada **combinación** de tratos junta (hasta 4 evaluaciones conjuntas extra, cada una de ~300 asignaciones diarias), así que el problema no se puede partir trato por trato. Como la salida buscada es un **frente de Pareto** con restricciones de disjuntez, un evolutivo multiobjetivo (NSGA-II) es la opción natural.

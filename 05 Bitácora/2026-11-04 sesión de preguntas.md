@@ -28,3 +28,4 @@ Ronda de preguntas para cerrar la definición del problema.
 - [[Ficha ICC390]] reescrita (secciones 1–8).
 - Espacio realista ≈ 6.4 × 10¹⁶.
 - Riesgo detectado: la "suma" hace el problema descomponible (ver ADR-005).
+- **Resuelto:** $f_1$ = suma de positivos − **2 × riesgos**, donde un riesgo es una combinación de tratos aceptados que me deja peor que antes. Rompe la descomposición.
