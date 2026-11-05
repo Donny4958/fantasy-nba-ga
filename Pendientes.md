@@ -4,7 +4,7 @@ tags: [seguimiento]
 # Pendientes
 
 ## Para cerrar la ficha
-- [ ] Poner nombres en la [[Ficha ICC390]] y en los ADR
+- [x] Poner nombres en la [[Ficha ICC390]] y en los ADR
 - [ ] Revisar juntos la ficha y pasarla a `estado: final`
 - [x] ~~Defender la sección 8 frente a "evaluar todo + empaquetamiento"~~ → resuelto con el castigo por riesgo ([[ADR-005 Conjunto de intercambios]])
 - [ ] Confirmar $\lambda = 2$ o justificar otro valor

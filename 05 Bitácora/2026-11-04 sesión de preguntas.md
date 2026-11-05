@@ -1,7 +1,7 @@
 ---
 tags: [bitacora]
 fecha: 2026-11-04
-participantes: (nombre 1), (nombre 2)
+participantes: Paul Cruz Gómez, Luis Andrés Mendivil Aguilera
 ---
 # Bitácora — 2026-11-04 · Sesión de preguntas
 

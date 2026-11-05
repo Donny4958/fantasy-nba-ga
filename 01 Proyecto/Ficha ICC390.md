@@ -6,7 +6,7 @@ decisiones: "[[ADR-003 Formato de liga]], [[ADR-005 Conjunto de intercambios]]"
 ---
 # ICC390 · Ficha de especificación
 
-**Nombre:** _(nombre 1)_, _(nombre 2)_
+**Nombre:** Paul Cruz Gómez, Luis Andrés Mendivil Aguilera
 **Problema elegido:** Selección de un conjunto de intercambios de jugadores en Fantasy NBA con sesgo a playoffs y modelo de percepción del rival (basado en [[Parshall 2025]]).
 
 > Supuestos fijados: liga simulada estilo **Sleeper**, **12 equipos**, **puntos H2H**, roster de **13**; hasta **3 tratos** de hasta **3 jugadores por lado**.

@@ -2,7 +2,7 @@
 tags: [decision]
 estado: aceptada
 fecha: 2026-11-04
-decidieron: (nombre 1), (nombre 2)
+decidieron: Paul Cruz Gómez, Luis Andrés Mendivil Aguilera
 ---
 # ADR-001 — Aplicar el artículo a Fantasy NBA en lugar de NFL
 
