@@ -1,0 +1,669 @@
+{
+ "tabla": [
+  {
+   "liga": "1",
+   "metodo": "NSGA-II",
+   "corridas": 30,
+   "media": 742887.9,
+   "desv": 16537.9,
+   "mediana": 747402.2,
+   "q1": 737072.4,
+   "q3": 752637.8,
+   "minimo": 665918.0,
+   "maximo": 757394.6
+  },
+  {
+   "liga": "1",
+   "metodo": "Aleatorio",
+   "corridas": 30,
+   "media": 317924.1,
+   "desv": 39891.9,
+   "mediana": 320038.1,
+   "q1": 293071.0,
+   "q3": 337975.6,
+   "minimo": 241372.3,
+   "maximo": 416195.7,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "1.51e-11",
+   "razon_medias": 2.34
+  },
+  {
+   "liga": "1",
+   "metodo": "GA del artículo",
+   "corridas": 30,
+   "media": 856.6,
+   "desv": 1218.0,
+   "mediana": 216.6,
+   "q1": 0.0,
+   "q3": 1356.1,
+   "minimo": 0.0,
+   "maximo": 3222.5,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "1.26e-11",
+   "razon_medias": 867.26
+  },
+  {
+   "liga": "1",
+   "metodo": "Voraz",
+   "corridas": 1,
+   "media": 120.7,
+   "desv": 0,
+   "mediana": 120.7,
+   "q1": 120.7,
+   "q3": 120.7,
+   "minimo": 120.7,
+   "maximo": 120.7,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "—",
+   "razon_medias": 6153.81
+  },
+  {
+   "liga": "2",
+   "metodo": "NSGA-II",
+   "corridas": 30,
+   "media": 899593.2,
+   "desv": 16241.8,
+   "mediana": 897107.4,
+   "q1": 895107.1,
+   "q3": 913088.7,
+   "minimo": 861206.8,
+   "maximo": 925454.7
+  },
+  {
+   "liga": "2",
+   "metodo": "Aleatorio",
+   "corridas": 30,
+   "media": 448825.6,
+   "desv": 31274.0,
+   "mediana": 454050.1,
+   "q1": 424010.9,
+   "q3": 476282.4,
+   "minimo": 390986.7,
+   "maximo": 496812.2,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "1.51e-11",
+   "razon_medias": 2.0
+  },
+  {
+   "liga": "2",
+   "metodo": "GA del artículo",
+   "corridas": 30,
+   "media": 13858.8,
+   "desv": 3508.6,
+   "mediana": 12778.3,
+   "q1": 11727.4,
+   "q3": 16287.9,
+   "minimo": 8584.5,
+   "maximo": 21065.5,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "1.51e-11",
+   "razon_medias": 64.91
+  },
+  {
+   "liga": "2",
+   "metodo": "Voraz",
+   "corridas": 1,
+   "media": 4074.7,
+   "desv": 0,
+   "mediana": 4074.7,
+   "q1": 4074.7,
+   "q3": 4074.7,
+   "minimo": 4074.7,
+   "maximo": 4074.7,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "—",
+   "razon_medias": 220.78
+  },
+  {
+   "liga": "3",
+   "metodo": "NSGA-II",
+   "corridas": 30,
+   "media": 338757.6,
+   "desv": 22832.3,
+   "mediana": 329719.7,
+   "q1": 319519.0,
+   "q3": 362674.2,
+   "minimo": 308443.6,
+   "maximo": 372071.0
+  },
+  {
+   "liga": "3",
+   "metodo": "Aleatorio",
+   "corridas": 30,
+   "media": 145119.7,
+   "desv": 14191.3,
+   "mediana": 147053.4,
+   "q1": 134811.1,
+   "q3": 154598.3,
+   "minimo": 117856.2,
+   "maximo": 170390.9,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "1.51e-11",
+   "razon_medias": 2.33
+  },
+  {
+   "liga": "3",
+   "metodo": "GA del artículo",
+   "corridas": 30,
+   "media": 88.4,
+   "desv": 163.2,
+   "mediana": 0.0,
+   "q1": 0.0,
+   "q3": 0.0,
+   "minimo": 0.0,
+   "maximo": 393.0,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "3.90e-12",
+   "razon_medias": 3832.36
+  },
+  {
+   "liga": "3",
+   "metodo": "Voraz",
+   "corridas": 1,
+   "media": 128.8,
+   "desv": 0,
+   "mediana": 128.8,
+   "q1": 128.8,
+   "q3": 128.8,
+   "minimo": 128.8,
+   "maximo": 128.8,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "—",
+   "razon_medias": 2631.13
+  },
+  {
+   "liga": "4",
+   "metodo": "NSGA-II",
+   "corridas": 30,
+   "media": 401468.7,
+   "desv": 14079.5,
+   "mediana": 404692.8,
+   "q1": 392762.6,
+   "q3": 412656.6,
+   "minimo": 374703.2,
+   "maximo": 418432.7
+  },
+  {
+   "liga": "4",
+   "metodo": "Aleatorio",
+   "corridas": 30,
+   "media": 194927.0,
+   "desv": 16890.3,
+   "mediana": 194454.3,
+   "q1": 182459.7,
+   "q3": 206333.7,
+   "minimo": 162924.9,
+   "maximo": 225592.3,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "1.51e-11",
+   "razon_medias": 2.06
+  },
+  {
+   "liga": "4",
+   "metodo": "GA del artículo",
+   "corridas": 30,
+   "media": 1463.4,
+   "desv": 1614.2,
+   "mediana": 805.6,
+   "q1": 805.6,
+   "q3": 1864.8,
+   "minimo": 155.7,
+   "maximo": 6911.4,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "1.29e-11",
+   "razon_medias": 274.34
+  },
+  {
+   "liga": "4",
+   "metodo": "Voraz",
+   "corridas": 1,
+   "media": 1682.0,
+   "desv": 0,
+   "mediana": 1682.0,
+   "q1": 1682.0,
+   "q3": 1682.0,
+   "minimo": 1682.0,
+   "maximo": 1682.0,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "—",
+   "razon_medias": 238.68
+  },
+  {
+   "liga": "5",
+   "metodo": "NSGA-II",
+   "corridas": 30,
+   "media": 597085.3,
+   "desv": 19373.1,
+   "mediana": 595672.6,
+   "q1": 581631.0,
+   "q3": 613913.0,
+   "minimo": 553964.0,
+   "maximo": 628544.9
+  },
+  {
+   "liga": "5",
+   "metodo": "Aleatorio",
+   "corridas": 30,
+   "media": 228763.0,
+   "desv": 37142.5,
+   "mediana": 223069.7,
+   "q1": 198714.8,
+   "q3": 257004.8,
+   "minimo": 179543.3,
+   "maximo": 333121.1,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "1.51e-11",
+   "razon_medias": 2.61
+  },
+  {
+   "liga": "5",
+   "metodo": "GA del artículo",
+   "corridas": 30,
+   "media": 1455.2,
+   "desv": 396.6,
+   "mediana": 1246.7,
+   "q1": 1246.7,
+   "q3": 1468.0,
+   "minimo": 1246.7,
+   "maximo": 2408.7,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "6.27e-12",
+   "razon_medias": 410.3
+  },
+  {
+   "liga": "5",
+   "metodo": "Voraz",
+   "corridas": 1,
+   "media": 1055.3,
+   "desv": 0,
+   "mediana": 1055.3,
+   "q1": 1055.3,
+   "q3": 1055.3,
+   "minimo": 1055.3,
+   "maximo": 1055.3,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "—",
+   "razon_medias": 565.81
+  },
+  {
+   "liga": "todas",
+   "metodo": "NSGA-II",
+   "corridas": 150,
+   "media": 595958.5,
+   "desv": 210148.5,
+   "mediana": 595672.6,
+   "q1": 392762.6,
+   "q3": 752637.8,
+   "minimo": 308443.6,
+   "maximo": 925454.7
+  },
+  {
+   "liga": "todas",
+   "metodo": "Aleatorio",
+   "corridas": 150,
+   "media": 267111.9,
+   "desv": 111234.4,
+   "mediana": 226356.2,
+   "q1": 180010.4,
+   "q3": 337975.6,
+   "minimo": 117856.2,
+   "maximo": 496812.2,
+   "A12_nsga2_vs": 0.908,
+   "p_nsga2_vs": "1.06e-34",
+   "razon_medias": 2.23
+  },
+  {
+   "liga": "todas",
+   "metodo": "GA del artículo",
+   "corridas": 150,
+   "media": 3544.5,
+   "desv": 5500.7,
+   "mediana": 1246.7,
+   "q1": 155.7,
+   "q3": 2786.9,
+   "minimo": 0.0,
+   "maximo": 21065.5,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "4.33e-51",
+   "razon_medias": 168.14
+  },
+  {
+   "liga": "todas",
+   "metodo": "Voraz",
+   "corridas": 5,
+   "media": 1412.3,
+   "desv": 1628.2,
+   "mediana": 1055.3,
+   "q1": 128.8,
+   "q3": 1682.0,
+   "minimo": 120.7,
+   "maximo": 4074.7,
+   "A12_nsga2_vs": 1.0,
+   "p_nsga2_vs": "1.43e-09",
+   "razon_medias": 421.98
+  }
+ ],
+ "otras": {
+  "nsga2": {
+   "corridas": 150,
+   "frente": 36.3,
+   "sin_factibles": 0,
+   "mejor_f1": 1808.8,
+   "mejor_f2": 735.6,
+   "segundos": 659.0
+  },
+  "aleatorio": {
+   "corridas": 150,
+   "frente": 9.0,
+   "sin_factibles": 0,
+   "mejor_f1": 933.4,
+   "mejor_f2": 577.2,
+   "segundos": 665.0
+  },
+  "ga_articulo": {
+   "corridas": 150,
+   "frente": 1.8,
+   "sin_factibles": 35,
+   "mejor_f1": 21.1,
+   "mejor_f2": 232.8,
+   "segundos": 495.0
+  },
+  "voraz": {
+   "corridas": 5,
+   "frente": 1.4,
+   "sin_factibles": 0,
+   "mejor_f1": 32.1,
+   "mejor_f2": 47.9,
+   "segundos": 2.0
+  }
+ },
+ "eficiencia": {
+  "1": {
+   "hv_final_aleatorio": 320038.1,
+   "eval_nsga2_para_igualar": 1750
+  },
+  "2": {
+   "hv_final_aleatorio": 454050.1,
+   "eval_nsga2_para_igualar": 1500
+  },
+  "3": {
+   "hv_final_aleatorio": 147053.4,
+   "eval_nsga2_para_igualar": 2000
+  },
+  "4": {
+   "hv_final_aleatorio": 194454.3,
+   "eval_nsga2_para_igualar": 1500
+  },
+  "5": {
+   "hv_final_aleatorio": 223069.7,
+   "eval_nsga2_para_igualar": 1500
+  }
+ },
+ "frente_global": {
+  "liga1_aleatorio": 21,
+  "liga1_ga_articulo": 3,
+  "liga1_voraz": 1,
+  "liga1_nsga2": 62,
+  "liga2_aleatorio": 21,
+  "liga2_ga_articulo": 8,
+  "liga2_voraz": 3,
+  "liga2_nsga2": 48,
+  "liga3_aleatorio": 15,
+  "liga3_ga_articulo": 2,
+  "liga3_voraz": 1,
+  "liga3_nsga2": 43,
+  "liga4_aleatorio": 16,
+  "liga4_ga_articulo": 3,
+  "liga4_voraz": 1,
+  "liga4_nsga2": 47,
+  "liga5_aleatorio": 12,
+  "liga5_ga_articulo": 3,
+  "liga5_voraz": 1,
+  "liga5_nsga2": 52
+ },
+ "patrones": {
+  "tratos_analizados": 2534,
+  "fama_dar_menos_rec": 4395.0,
+  "pct_tratos_damos_mas_fama": 98.7,
+  "valor_rec_menos_dar": -294.5,
+  "pct_tratos_recibimos_mas_valor": 45.5,
+  "playoff_rec_menos_dar": -26.299999999999955,
+  "pct_tratos_mas_playoff": 45.1,
+  "racha_dar": 83.4,
+  "racha_rec": -694.5,
+  "pct_tratos_damos_mas_racha": 82.4,
+  "pct_con_titular_del_rival": 93.3,
+  "tamanos": [
+   [
+    "3x3",
+    1032
+   ],
+   [
+    "3x2",
+    1014
+   ],
+   [
+    "2x1",
+    193
+   ],
+   [
+    "3x1",
+    168
+   ],
+   [
+    "2x2",
+    118
+   ],
+   [
+    "1x1",
+    9
+   ]
+  ],
+  "pct_soluciones_2_tratos": 72.9,
+  "por_liga": {
+   "1": {
+    "ultimos4": [
+     2,
+     9,
+     11
+    ],
+    "tratos": 258,
+    "pct_tratos_con_ultimos4": 92.6,
+    "rivales_mas_frecuentes": [
+     [
+      9,
+      137
+     ],
+     [
+      11,
+      102
+     ],
+     [
+      7,
+      19
+     ]
+    ],
+    "nuestro_en_ultimos4": true
+   },
+   "2": {
+    "ultimos4": [
+     3,
+     4,
+     6,
+     10
+    ],
+    "tratos": 432,
+    "pct_tratos_con_ultimos4": 65.7,
+    "rivales_mas_frecuentes": [
+     [
+      3,
+      221
+     ],
+     [
+      7,
+      104
+     ],
+     [
+      4,
+      63
+     ]
+    ],
+    "nuestro_en_ultimos4": false
+   },
+   "3": {
+    "ultimos4": [
+     2,
+     10,
+     12
+    ],
+    "tratos": 566,
+    "pct_tratos_con_ultimos4": 45.2,
+    "rivales_mas_frecuentes": [
+     [
+      10,
+      249
+     ],
+     [
+      6,
+      168
+     ],
+     [
+      8,
+      74
+     ]
+    ],
+    "nuestro_en_ultimos4": true
+   },
+   "4": {
+    "ultimos4": [
+     6,
+     7,
+     8,
+     11
+    ],
+    "tratos": 533,
+    "pct_tratos_con_ultimos4": 66.4,
+    "rivales_mas_frecuentes": [
+     [
+      8,
+      177
+     ],
+     [
+      7,
+      104
+     ],
+     [
+      3,
+      82
+     ]
+    ],
+    "nuestro_en_ultimos4": false
+   },
+   "5": {
+    "ultimos4": [
+     3,
+     7,
+     10,
+     11
+    ],
+    "tratos": 745,
+    "pct_tratos_con_ultimos4": 82.0,
+    "rivales_mas_frecuentes": [
+     [
+      10,
+      381
+     ],
+     [
+      7,
+      219
+     ],
+     [
+      2,
+      102
+     ]
+    ],
+    "nuestro_en_ultimos4": false
+   }
+  }
+ },
+ "casos": {
+  "mayor_f1": {
+   "f1": 2264.2,
+   "f2": 10.44,
+   "tratos": [
+    {
+     "rival": 9,
+     "rival_ultimos4": true,
+     "dar": "P.J. Washington (PF/SF, DAL); Josh Hart (PG/SG, NYK); Jamal Shead (PG/SG, TOR)",
+     "recibir": "Darius Acuff Jr. (PG/SG, SAC); Yaxel Lendeborg (PF/SF, GSW); Meleek Thomas (PG/SG, CLE)",
+     "fama_dar": 5959.1838243057755,
+     "fama_rec": 0.0,
+     "valor_dar": 5059.4688,
+     "valor_rec": 6590.7122,
+     "playoff_dar": 799.6908,
+     "playoff_rec": 996.67412,
+     "racha_dar": -894.4274285714285,
+     "racha_rec": -995.0508666666663,
+     "titulares_rec": 2
+    },
+    {
+     "rival": 11,
+     "rival_ultimos4": true,
+     "dar": "James Harden (PG/SG, CLE); Toumani Camara (PF/SF, POR); Klay Thompson (SF/SG, MIA)",
+     "recibir": "Bam Adebayo (C/PF, MIA); Damian Lillard (PG/SG, POR); Tyrese Haliburton (PG/SG, IND)",
+     "fama_dar": 6618.550547896783,
+     "fama_rec": 2903.232876712329,
+     "valor_dar": 5968.79422,
+     "valor_rec": 6767.49875,
+     "playoff_dar": 824.83888,
+     "playoff_rec": 975.90625,
+     "racha_dar": 714.1732752380952,
+     "racha_rec": -38.8866666666666,
+     "titulares_rec": 2
+    }
+   ]
+  },
+  "rodilla": {
+   "f1": 70.56,
+   "f2": 739.82,
+   "tratos": [
+    {
+     "rival": 9,
+     "rival_ultimos4": true,
+     "dar": "James Harden (PG/SG, CLE); Jarrett Allen (C, CLE); P.J. Washington (PF/SF, DAL)",
+     "recibir": "Darius Acuff Jr. (PG/SG, SAC); Yaxel Lendeborg (PF/SF, GSW); Meleek Thomas (PG/SG, CLE)",
+     "fama_dar": 7808.321428571429,
+     "fama_rec": 0.0,
+     "valor_dar": 6450.85602,
+     "valor_rec": 6590.7122,
+     "playoff_dar": 920.94002,
+     "playoff_rec": 996.67412,
+     "racha_dar": 303.0031133333333,
+     "racha_rec": -995.0508666666663,
+     "titulares_rec": 2
+    }
+   ]
+  },
+  "mayor_f2": {
+   "f1": 2.9,
+   "f2": 761.77,
+   "tratos": [
+    {
+     "rival": 9,
+     "rival_ultimos4": true,
+     "dar": "James Harden (PG/SG, CLE); VJ Edgecombe (PG/SG, PHI); Klay Thompson (SF/SG, MIA)",
+     "recibir": "Darius Acuff Jr. (PG/SG, SAC); Yaxel Lendeborg (PF/SF, GSW); Meleek Thomas (PG/SG, CLE)",
+     "fama_dar": 7067.31884057971,
+     "fama_rec": 0.0,
+     "valor_dar": 6592.1929,
+     "valor_rec": 6590.7122,
+     "playoff_dar": 916.65128,
+     "playoff_rec": 996.67412,
+     "racha_dar": 1090.3668809523806,
+     "racha_rec": -995.0508666666663,
+     "titulares_rec": 2
+    }
+   ]
+  }
+ }
+}

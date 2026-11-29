@@ -1,0 +1,37 @@
+{
+  "demo": false,
+  "configs": {
+    "liga1": {
+      "draft_semilla": 1
+    },
+    "liga2": {
+      "draft_semilla": 2
+    },
+    "liga3": {
+      "draft_semilla": 3
+    },
+    "liga4": {
+      "draft_semilla": 4
+    },
+    "liga5": {
+      "draft_semilla": 5
+    }
+  },
+  "semillas": 30,
+  "n": 60,
+  "generaciones": "hasta 50,000 eval.",
+  "p_cruza": 0.9,
+  "p_mutacion": 0.2,
+  "w_c": 3.0,
+  "theta": {
+    "sesgo_r": 0.3,
+    "sesgo_rho": 0.05,
+    "sesgo_rho_ult": 0.15,
+    "sesgo_kappa": 0.3,
+    "sesgo_eta": 5.0,
+    "sesgo_a": 0.1,
+    "lambda": 2.0
+  },
+  "linea_base": true,
+  "completo": true
+}
