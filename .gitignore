@@ -12,3 +12,14 @@ __pycache__/
 .venv/
 data/cache/
 .env
+
+# Respaldos y salidas sueltas
+_*.zip
+Claude outputs/
+
+# fantasy_nba: resultados pesados, logs y datos locales
+fantasy_nba/resultados/*
+!fantasy_nba/resultados/20261129_021021_ficha/
+fantasy_nba/resultados/20261129_021021_ficha/generaciones.csv
+fantasy_nba/log_*.txt
+*.pkl
