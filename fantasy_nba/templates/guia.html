@@ -1,0 +1,350 @@
+{% extends "base.html" %}
+{% block titulo %}Cómo calcular{% endblock %}
+{% block cuerpo %}
+<style>
+  .lay{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start}
+  .idx{position:sticky;top:12px;font-size:13px}
+  .idx a{display:block;color:#1d2433;text-decoration:none;padding:3px 8px;border-radius:5px}
+  .idx a:hover{background:#e8edf8}
+  .idx .p{color:#667085;font-size:11px;font-weight:700;text-transform:uppercase;margin:12px 0 2px 8px}
+  .paso{scroll-margin-top:12px}
+  .paso h3{font-size:16px;margin:0 0 4px}
+  .frase{color:#334;margin:0 0 10px;font-size:14.5px}
+  .ej{background:#f4f6fa;border-radius:8px;padding:10px 12px;margin:8px 0}
+  details{margin-top:8px} summary{cursor:pointer;font-weight:600;color:#2f5bd3}
+  details.err summary{color:#b54708}
+  details>div{padding:6px 0 0 16px}
+  ol,ul{margin:6px 0;padding-left:22px} li{margin:2px 0}
+  .parte{font-size:13px;font-weight:700;color:#667085;text-transform:uppercase;margin:28px 0 8px}
+</style>
+
+<div class="lay">
+<aside class="idx">
+  <div class="p">A · La solución</div>
+  <a href="#p1">1. El cromosoma</a>
+  <a href="#p2">2. Validez y reparación</a>
+  <div class="p">B · Evaluar un individuo</div>
+  <a href="#p3">3. Puntos esperados p<sub>i</sub></a>
+  <a href="#p4">4. Alineación diaria L(R,d)</a>
+  <a href="#p5">5. l<sub>a,d</sub> y α<sub>n</sub></a>
+  <a href="#p6">6. Nuestra ganancia G<sub>j</sub></a>
+  <a href="#p7">7. Lo que cree el rival R<sub>j</sub></a>
+  <a href="#p8">8. Riesgo P</a>
+  <a href="#p9">9. f₁, f₂ y CV</a>
+  <div class="p">C · Una generación</div>
+  <a href="#p10">10. Población inicial</a>
+  <a href="#p11">11. Comparar dos individuos</a>
+  <a href="#p12">12. Frentes</a>
+  <a href="#p13">13. Crowding</a>
+  <a href="#p14">14. Torneo</a>
+  <a href="#p15">15. Cruza</a>
+  <a href="#p16">16. Mutación</a>
+  <a href="#p17">17. Reemplazo</a>
+  <a href="#p18">18. Registro y verificación</a>
+</aside>
+
+<div>
+<p class="m">Cada paso tiene: la idea en una frase, cómo se hace, un ejemplo con números y, si quieres más, "Entender más" y "Errores comunes".
+Los números de los ejemplos son inventados para practicar; los reales salen de la <a href="/calculadora">calculadora</a>.</p>
+
+<!-- ======================================================= A -->
+<div class="parte">A · La solución</div>
+
+<div class="card paso" id="p1">
+  <h3>1. El cromosoma: 2 tratos × 7 genes = 14 genes enteros</h3>
+  <p class="frase">Un individuo es 1 o 2 tratos (ADR-008); cada trato dice con quién (B), a quién damos (Pₐ) y a quién recibimos (P<sub>b</sub>). Los dos tratos van a rivales distintos.</p>
+  <div class="ej f">[ B | a1 a2 a3 | b1 b2 b3 ] [ B | a1 a2 a3 | b1 b2 b3 ]
+     τ1                         τ2
+
+B      = número del rival (2..12)   0 = casilla vacía
+a1..a3 = números de NUESTROS jugadores (1..13)   0 = hueco
+b1..b3 = números de jugadores DEL RIVAL B (1..13)  0 = hueco
+
+Ejemplo:
+[ 4 | 2 5 0 | 7 0 0 ][ 9 | 11 0 0 | 3 0 0 ]
+ = τ1 (4, {2,5}, {7})   τ2 (9, {11}, {3})</div>
+  <details><summary>Entender más</summary><div>
+    <ul>
+      <li>Los números son los del módulo <a href="/equipos">Equipos</a> de la liga elegida arriba. El equipo 1 es el nuestro.</li>
+      <li><b>¿Por qué enteros y no bits?</b> Cada gen es un identificador (un jugador o un equipo), no una cantidad. En la ficha se describe como 2 genes de 28 posiciones (rival + 13 casillas nuestras + 13 del rival + activo); es la misma información escrita como máscara.</li>
+      <li>Los números de P<sub>b</sub> dependen de B: el "7" del rival 4 es otro jugador distinto del "7" del rival 9. Por eso un trato siempre viaja completo.</li>
+      <li>Pₐ y P<sub>b</sub> son conjuntos: se escriben ordenados y los tratos también, para que dos individuos iguales se vean iguales.</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p2">
+  <h3>2. Reglas de validez y reparación</h3>
+  <p class="frase">Antes de evaluar, el individuo debe poder existir; si no, se repara (no se castiga).</p>
+  <ol>
+    <li>1 o 2 tratos activos.</li>
+    <li>Cada trato activo: 1 a 3 jugadores en Pₐ y 1 a 3 en P<sub>b</sub>.</li>
+    <li>Ninguno de NUESTROS jugadores aparece en los dos tratos.</li>
+    <li>Los dos tratos van a rivales distintos.</li>
+    <li>Si un roster pasa de 13, suelta a sus peores jugadores, sin soltar a nadie que esté en el otro trato.</li>
+  </ol>
+  <div class="ej f">H = (4,{2,5},{7}) · (4,{8},{1})        ← mismo rival (regla 4)
+Reparación: el SEGUNDO trato cambia de rival al azar y sortea P_b → (9,{8},{3})
+H = (4,{2,5},{7}) · (9,{8},{3})   ✓</div>
+  <details><summary>Entender más</summary><div>
+    <ul>
+      <li><b>Reparar vs. penalizar:</b> estas reglas son de <i>estructura</i>. Las restricciones de <i>calidad</i> (G<sub>1</sub>, G<sub>2</sub> &gt; 0 y f₂ &gt; 0) no se reparan: se miden con CV (paso 9).</li>
+      <li>Siempre se repara el trato de la derecha, así la corrida se puede repetir.</li>
+    </ul>
+  </div></details>
+</div>
+
+<!-- ======================================================= B -->
+<div class="parte">B · Evaluar un individuo (lo hace la calculadora, pero hay que entenderlo)</div>
+
+<div class="card paso" id="p3">
+  <h3>3. Puntos esperados por partido p<sub>i</sub></h3>
+  <p class="frase">Cuántos puntos de fantasy esperamos que haga el jugador i cada día que su equipo juega.</p>
+  <div class="ej f">fp   = (n·promedio_actual + 10·promedio_previo) / (n + 10)
+part = (jugados + 8·0.9) / (partidos_del_equipo + 8)
+p_i  = fp · part          p(i,d) = p_i si su equipo juega el día d, si no 0
+
+Ejemplo: n = 15, actual 42, previo 38, su equipo jugó 17
+fp = 1010 / 25 = 40.4    part = 22.2 / 25 = 0.888    p = <b>35.9</b> por partido</div>
+  <details><summary>Entender más</summary><div>
+    <ul><li>Puntos de un partido = PTS + 3PM + 2·FGM − FGA + FTM − FTA + REB + 2·AST + 4·STL + 4·BLK − 2·TOV (ESPN).</li>
+        <li>El rival ve otra cosa: mezcla este valor con su promedio de los últimos 15 días (paso 7).</li></ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p4">
+  <h3>4. Alineación óptima del día L(R,d)</h3>
+  <p class="frase">Cada día, con los jugadores de R que juegan ese día, acomodar los 10 puestos para sumar lo más posible.</p>
+  <div class="ej f">Puestos: PG · SG · G(PG/SG) · SF · PF · F(SF/PF) · C · C · UTIL · UTIL
+Un puesto que no se llena con el roster se llena con el mejor agente libre de ese día.
+
+Mini ejemplo con 2 puestos: G (PG/SG) y PG.   Juegan hoy: A (PG) 40, B (SG) 30.
+ ✗ Codicioso: G ← A(40); PG ← agente libre 15 = 55
+ ✓ Óptimo:    G ← B(30); PG ← A(40)          = <b>70</b>
+
+S(R) = Σ de L(R,d) de w_c al final (unos 160 días)</div>
+  <details><summary>Entender más</summary><div>
+    <ul><li>Es un <b>problema de asignación</b> (<code>linear_sum_assignment</code>), uno por día.</li>
+        <li>El programa guarda cada día ya calculado: si un trato no cambia quién juega un día, ese día no se recalcula.</li></ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p5">
+  <h3>5. Ganancia diaria l<sub>a,d</sub> y el peso α<sub>n</sub></h3>
+  <p class="frase">Cuánto mejora nuestra alineación cada día con el trato, y cuánto pesa cada semana.</p>
+  <div class="ej f">l(a,d) = L(Tₐ', d) − L(Tₐ, d)        Tₐ' = (Tₐ − Pₐ) ∪ P_b   (roster después)
+
+α_p = 1.2  (días de las semanas 23, 24, 25)
+α_n = (n_p + n_n − α_p·n_p) / n_n = (3 + 20 − 3.6) / 20 = <b>0.97</b></div>
+</div>
+
+<div class="card paso" id="p6">
+  <h3>6. Nuestra ganancia G<sub>j</sub> = g<sub>a</sub><sup>w</sup>(τ<sub>j</sub>)</h3>
+  <p class="frase">La mejora total de UN trato aplicado solo, con más peso en playoffs.</p>
+  <div class="ej f">G_j = α_n · Σ_{d∉Wp} l(a,d)  +  α_p · Σ_{d∈Wp} l(a,d)
+
+Ejemplo: Σ fuera de playoffs = 20.0,  Σ en playoffs = 5.0
+G = 0.97·20.0 + 1.2·5.0 = 19.4 + 6.0 = <b>25.4</b>        Restricción: G > 0 ✓</div>
+</div>
+
+<div class="card paso" id="p7">
+  <h3>7. Lo que el rival cree ganar R<sub>j</sub> = ĝ<sub>b</sub>(τ<sub>j</sub>)</h3>
+  <p class="frase">El rival no ve los números como nosotros: tiene 5 sesgos (Modelo de sesgos del rival).</p>
+  <div class="ej f">R = Σ_d λ_w·[L̂(T_b',d) − L̂(T_b,d)]  +  A  −  κ·D  −  η·Q
+
+Recencia   L̂ usa p̂ = (1 − r)·p + r·p̄(últimos 15 días)          r = 0.3
+Urgencia   λ_w = e^(−ρ·(w − w_c))                                ρ = 0.05; 0.15 si va en los 4 últimos
+Fama       A = a·(fama de lo que recibe − fama de lo que entrega)  a = 0.1
+Dotación   D = lo que sus titulares que entrega aportan a su alineación   κ = 0.3
+Cantidad   Q = | |Pₐ| − |P_b| |                                   η = 5 puntos
+
+Ejemplo: 80.0 + 12.0 − 0.3·60.0 − 5·1 = 80 + 12 − 18 − 5 = <b>69.0</b></div>
+  <details><summary>Entender más</summary><div>
+    <ul>
+      <li>Fama de un jugador = sus puntos por partido de la temporada pasada × partidos que le quedan.</li>
+      <li>Titulares del rival = sus 10 jugadores de mayor valor percibido.</li>
+      <li>Los 4 últimos lugares salen de los puntos reales de las semanas 1 y 2.</li>
+      <li>Estos detalles no estaban fijados en la ficha; están documentados en <code>docs/decisiones_implementacion.md</code>.</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p8">
+  <h3>8. Riesgo P: aceptan los dos tratos</h3>
+  <p class="frase">Dos tratos buenos por separado pueden ser malos juntos (por ejemplo, si los dos se llevan a nuestros únicos C).</p>
+  <div class="ej f">G_ambos = ganancia con τ1 y τ2 aplicados juntos
+P = max(0, −G_ambos)
+
+G_ambos = −2.5  →  P = <b>2.5</b>        G_ambos = 30  →  P = 0</div>
+</div>
+
+<div class="card paso" id="p9">
+  <h3>9. f₁, f₂ y CV</h3>
+  <p class="frase">f₁ = qué tanto ganamos (con riesgo), f₂ = qué tan convencido está el rival menos convencido, CV = qué tanto viola las reglas.</p>
+  <div class="ej f">f1 = G1 + G2 − λ·P            λ = 2
+   = 12.4 + 8.1 − 2·2.5 = <b>15.5</b>
+
+f2 = mín(R1, R2) = mín(6.2, 1.5) = <b>1.5</b>
+
+CV = viol(G1) + viol(G2) + viol(f2),  viol(x) = 0 si x > 0, si no −x
+   = 0 + 0 + 0 = <b>0</b>   → factible</div>
+  <details><summary>Entender más</summary><div>
+    <ul><li>Con un solo trato: f₁ = G1, f₂ = R1.</li>
+        <li>Los dos objetivos se <b>maximizan</b>. Las restricciones son estrictas: un 0 no basta.</li>
+        <li>Pruébalo: <a href="/calculadora?b1=4&dar1=2,5&rec1=7&b2=9&dar2=11&rec2=3">abrir un ejemplo en la calculadora</a>.</li></ul>
+  </div></details>
+</div>
+
+<!-- ======================================================= C -->
+<div class="parte">C · Una generación del NSGA-II (a mano: N = 4)</div>
+
+<div class="card paso" id="p10">
+  <h3>10. Población inicial</h3>
+  <p class="frase">Crear N individuos al azar, repararlos y evaluarlos.</p>
+  <ol>
+    <li>¿Cuántos tratos? Al azar 1, 2 o 3.</li>
+    <li>Por trato: B al azar en 2..12; tamaño de Pₐ y P<sub>b</sub> al azar en 1..3; números al azar en 1..13.</li>
+    <li>Reparar (paso 2) y evaluar en la calculadora. Anotar f₁, f₂, CV.</li>
+  </ol>
+  <details><summary>Entender más</summary><div>
+    <ul><li>Usen una lista de números aleatorios con semilla fija (por ejemplo <code>random.seed(390)</code> en Python) para poder repetir la corrida y compararla con el programa.</li>
+        <li>Es normal que muchos iniciales sean infactibles: la selección los irá eliminando.</li></ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p11">
+  <h3>11. Comparar dos individuos (dominancia con restricciones de Deb)</h3>
+  <p class="frase">Una sola regla decide quién es mejor entre x y y.</p>
+  <ol>
+    <li>Si uno es factible (CV = 0) y el otro no → gana el factible.</li>
+    <li>Si ninguno es factible → gana el de menor CV.</li>
+    <li>Si ambos son factibles → x domina a y si f₁ₓ ≥ f₁ᵧ y f₂ₓ ≥ f₂ᵧ, con al menos una estrictamente mayor. Si ninguno domina, empatan.</li>
+  </ol>
+  <div class="ej f">I1 (40, 5, CV 0)   vs  I4 (10, 2, CV 0)  → I1 domina (40>10 y 5>2)
+I1 (40, 5, CV 0)   vs  I2 (25, 12, CV 0) → nadie domina (I1 mejor en f1, I2 en f2)
+I3 (60, −3, CV 3)  vs  I4 (10, 2, CV 0)  → gana I4 (factible), aunque I3 tenga más f1</div>
+</div>
+
+<div class="card paso" id="p12">
+  <h3>12. Frentes no dominados</h3>
+  <p class="frase">Ordenar la población en capas: la primera capa son los que nadie domina.</p>
+  <ol>
+    <li>Para cada individuo, revisar si alguien lo domina (paso 11).</li>
+    <li>Los no dominados forman F1. Quitarlos.</li>
+    <li>Repetir con los que quedan → F2, F3…</li>
+  </ol>
+  <div class="ej f">I1 (40,5)  I2 (25,12)  I3 (60,−3, CV 3)  I4 (10,2)
+F1 = {I1, I2}    F2 = {I4}    F3 = {I3}</div>
+  <details><summary>Entender más</summary><div>
+    <ul><li>Truco a mano: hagan una tabla n×n marcando "domina / es dominado". El frente 1 son las filas sin "es dominado".</li>
+        <li>Los infactibles siempre quedan en frentes posteriores a todos los factibles.</li></ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p13">
+  <h3>13. Distancia de crowding</h3>
+  <p class="frase">Dentro de un frente, premiar a los que están en zonas vacías para mantener diversidad.</p>
+  <ol>
+    <li>Ordenar el frente por f₁. Los extremos valen ∞.</li>
+    <li>Cada interior suma (f₁ del vecino de arriba − f₁ del de abajo) / (f₁ máx − f₁ mín).</li>
+    <li>Repetir con f₂ y sumar.</li>
+  </ol>
+  <div class="ej f">Frente: A(10,30) B(20,25) C(35,12) D(50,5)
+Por f1 (rango 40):  B = (35−10)/40 = 0.625    C = (50−20)/40 = 0.750
+Por f2 (rango 25):  B = (30−12)/25 = 0.720    C = (25−5)/25  = 0.800
+Crowding:  A = ∞   B = <b>1.345</b>   C = <b>1.550</b>   D = ∞</div>
+  <details class="err"><summary>Errores comunes</summary><div>
+    <ul><li>Calcular crowding con toda la población: es solo dentro de cada frente.</li>
+        <li>Olvidar normalizar (dividir entre el rango): f₁ y f₂ tienen escalas distintas.</li></ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p14">
+  <h3>14. Selección por torneo binario</h3>
+  <p class="frase">Elegir padres: se enfrentan dos al azar y pasa el mejor. Repetir N veces.</p>
+  <ol>
+    <li>Gana el de menor frente (F1 antes que F2).</li>
+    <li>Si están en el mismo frente, gana el de mayor crowding.</li>
+    <li>Si aún empatan, moneda.</li>
+  </ol>
+  <div class="ej f">I1 vs I4 → I1   ·   I2 vs I3 → I2   ·   I3 vs I4 → I4   ·   I1 vs I2 → empate ∞ → moneda → I2
+Padres: I1, I2, I4, I2</div>
+  <details><summary>Entender más</summary><div>
+    <ul><li>Un individuo puede salir varias veces como padre; eso es presión de selección.</li>
+        <li>Incluso uno malo (I4) puede ser padre: eso mantiene diversidad.</li></ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p15">
+  <h3>15. Cruza: corte entre tratos (p<sub>c</sub> = 0.9)</h3>
+  <p class="frase">Los hijos heredan tratos completos de cada padre; nunca se corta dentro de un trato.</p>
+  <ol>
+    <li>Emparejar padres: 1 con 2, 3 con 4.</li>
+    <li>Tirar un número: si es mayor que 0.9, los hijos son copias de los padres.</li>
+    <li>Con 2 casillas hay un solo corte: <code>[τ1 | τ2]</code>.</li>
+    <li>H1 = izquierda de P1 + derecha de P2.  H2 = izquierda de P2 + derecha de P1.</li>
+    <li>Reparar (paso 2).</li>
+  </ol>
+  <div class="ej f">P1 = (4,{2,5},{7})  | (9,{11},{3})
+P2 = (6,{13},{4,8}) | (11,{2},{1})
+H1 = (4,{2,5},{7})  | (11,{2},{1})   → nuestro 2 repetido: cambiarlo por uno libre → (11,{8},{1})
+H2 = (6,{13},{4,8}) | (9,{11},{3})</div>
+  <details><summary>Entender más</summary><div>
+    <ul><li>¿Por qué no cortar dentro del trato? Porque P<sub>b</sub> se refiere a jugadores del rival B. Mezclar el B de un padre con el P<sub>b</sub> de otro produce jugadores sin relación.</li>
+        <li>La cruza combina "buenos tratos" que vienen de padres distintos; el término de riesgo (paso 8) dirá si juntos funcionan.</li></ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p16">
+  <h3>16. Mutación (probabilidad 0.3 por hijo)</h3>
+  <p class="frase">Pequeños cambios al azar para explorar soluciones nuevas.</p>
+  <table>
+    <tr><th>Dado</th><th>Operador</th><th>Ejemplo</th></tr>
+    <tr><td>1</td><td>Cambiar uno de nuestros jugadores</td><td class="f">{2,5} → {2,8}</td></tr>
+    <tr><td>2</td><td>Cambiar un jugador del rival</td><td class="f">{7} → {10}</td></tr>
+    <tr><td>3</td><td>Agregar un jugador a un lado (si &lt; 3)</td><td class="f">{7} → {7,12}</td></tr>
+    <tr><td>4</td><td>Quitar un jugador de un lado (si &gt; 1)</td><td class="f">{2,5} → {5}</td></tr>
+    <tr><td>5</td><td>Activar casilla vacía con trato al azar / desactivar una (si quedan ≥ 2)</td><td class="f">— → (6,{9},{4})</td></tr>
+    <tr><td>6</td><td>Cambiar el rival B (distinto del otro trato) y volver a sortear P<sub>b</sub></td><td class="f">(4,{2},{7}) → (11,{2},{3})</td></tr>
+  </table>
+  <details><summary>Entender más</summary><div>
+    <ul><li>Primero se elige al azar qué trato mutar (entre los activos) y luego el operador con el dado.</li>
+        <li>Son versiones simples de los operadores del artículo (agregar/quitar jugadores, generar y combinar tratos).</li>
+        <li>Después de mutar, reparar (paso 2).</li></ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p17">
+  <h3>17. Reemplazo con elitismo</h3>
+  <p class="frase">Padres e hijos compiten juntos; pasan los N mejores.</p>
+  <ol>
+    <li>Evaluar los hijos en la calculadora.</li>
+    <li>Juntar los 4 padres + 4 hijos = 8.</li>
+    <li>Calcular frentes (paso 12) y crowding (paso 13) de los 8.</li>
+    <li>Meter frentes completos mientras quepan en 4.</li>
+    <li>Si un frente no cabe completo, entran los de mayor crowding.</li>
+  </ol>
+  <div class="ej f">F1 = {I1, H2, I2}  (3)  → entran los 3
+F2 = {H1, I4}      (2)  → falta 1: entra el de mayor crowding dentro de F2
+Nueva población: I1, H2, I2 + (H1 o I4)</div>
+  <details><summary>Entender más</summary><div>
+    <ul><li>Así nunca se pierde una buena solución (elitismo): un padre solo sale si hay 4 mejores que él.</li>
+        <li>Lo que se reporta al final es F1 de la última generación: el conjunto de compromisos entre f₁ y f₂.</li></ul>
+  </div></details>
+</div>
+
+<div class="card paso" id="p18">
+  <h3>18. Registro y verificación</h3>
+  <p class="frase">Anotar todo en una tabla y comprobar cada individuo en la calculadora.</p>
+  <div class="ej f">Gen | Id | Origen          | τ1          | τ2       | f1 | f2 | CV | Frente | Crowd | ¿Pasa?
+ 0  | I1 | inicial         | 4; 2,5; 7   | 9; 11; 3 | —             |    |    |    |        |       |
+ 1  | H1 | I1×I2 c=1, rep. | 4; 2,5; 7   | 4; 8; 1  | 11; 10,12; 6  |    |    |    |        |       |</div>
+  <details><summary>Entender más</summary><div>
+    <ul><li>La columna <b>Origen</b> documenta cómo nació cada hijo (cruza, corte, mutación, reparación): sirve en el reporte.</li>
+        <li>Para comprobar: escribir B, Pₐ, P<sub>b</sub> en la calculadora y comparar con lo anotado. La URL guarda la solución.</li>
+        <li>Métricas por generación para el reporte: tamaño de F1, % de factibles, mejor f₁, mejor f₂.</li></ul>
+  </div></details>
+</div>
+
+</div></div>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block titulo %}Sorteo{% endblock %}
+{% block cuerpo %}
+<style>
+  .ctl{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  input[type=range]{width:260px}
+  .lay2{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start;margin-top:14px}
+  .actual{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+  .actual .que{font-size:17px;font-weight:650}
+  .actual .rango{color:#667085;font-size:13px}
+  .actual .valor{font-size:44px;font-weight:750;color:#2f5bd3;min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+  .actual.reparar .valor{color:#b54708} .actual.fin .valor{color:#1f8a5b;font-size:26px}
+  .botones{display:flex;gap:8px;margin-top:10px}
+  .botones button.sec{background:#eef1f6;color:#1d2433}
+  .tabla td,.tabla th{padding:7px 12px;border-bottom:1px solid #eef0f4;font-family:Consolas,monospace}
+  .tabla th{font-family:inherit}
+  .tabla td.on{background:#fff1c2;outline:2px solid #e8b200;border-radius:4px}
+  .tabla tr.on td:first-child{font-weight:700;color:#2f5bd3}
+  .lista{max-height:560px;overflow:auto;font-size:12.5px}
+  .lista div{padding:4px 8px;border-radius:5px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+  .lista div.hecho{color:#98a2b3} .lista div.on{background:#2f5bd3;color:#fff}
+  .lista div.reparar{color:#b54708} .lista div.on.reparar{background:#b54708;color:#fff}
+  .lista div.fin{font-weight:600}
+  .lista b{font-variant-numeric:tabular-nums}
+</style>
+
+<form class="card ctl" method="get">
+  <label>Semilla <b id="sv">{{ semilla }}</b></label>
+  <input type="range" name="semilla" min="1" max="100" value="{{ semilla }}"
+         oninput="sv.textContent=this.value" onchange="this.form.submit()">
+  <input type="number" name="semilla" min="1" max="100" value="{{ semilla }}" style="width:70px"
+         onchange="this.form.querySelector('[type=range]').value=this.value;this.form.submit()">
+  <label>Individuos N <input type="number" name="n" min="1" max="8" value="{{ n }}" style="width:55px" onchange="this.form.submit()"></label>
+  <span class="m">Misma semilla = mismos números. Usa ← → del teclado para avanzar.</span>
+</form>
+
+<div class="lay2">
+  <div>
+    <div class="card">
+      <div class="m" id="contador"></div>
+      <div class="actual" id="actual">
+        <div><div class="que" id="que"></div><div class="rango" id="rango"></div><div class="m" id="nota"></div></div>
+        <div class="valor" id="valor"></div>
+      </div>
+      <div class="botones">
+        <button class="sec" onclick="ir(0)">⏮ Inicio</button>
+        <button class="sec" onclick="ir(k-1)">◀ Anterior</button>
+        <button onclick="ir(k+1)">Siguiente ▶</button>
+        <button class="sec" onclick="ir(E.length-1)">Final ⏭</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Generación 0 (lo que va en tu cuaderno)</h3>
+      <table class="tabla" id="tabla"></table>
+      <p class="m">Formato de cada trato: <b>B; Pa; Pb</b>. Cuando un individuo queda listo aparece su enlace a la calculadora.</p>
+    </div>
+  </div>
+
+  <div class="card lista" id="lista"></div>
+</div>
+
+<script>
+const E = {{ datos.eventos|tojson }};
+const IND = {{ datos.individuos|tojson }};
+let k = 0;
+const finDe = IND.map((_, i) => E.findIndex(e => e.ind === i && e.tipo === "fin"));
+
+document.getElementById("lista").innerHTML = E.map((e, i) =>
+  `<div data-i="${i}" class="${e.tipo}"><span>${e.que.startsWith("I") ? "" : "I" + (e.ind + 1) + " · "}${e.que}</span><b>${e.valor}</b></div>`).join("");
+document.getElementById("lista").addEventListener("click", ev => {
+  const d = ev.target.closest("[data-i]"); if (d) ir(+d.dataset.i);
+});
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT") return;
+  if (ev.key === "ArrowRight") ir(k + 1);
+  if (ev.key === "ArrowLeft") ir(k - 1);
+});
+
+function ir(i) {
+  k = Math.max(0, Math.min(E.length - 1, i));
+  const e = E[k];
+  contador.textContent = `Sorteo ${k + 1} de ${E.length}`;
+  actual.className = "actual " + e.tipo;
+  que.textContent = e.que;
+  rango.textContent = e.rango ? "Rango: " + e.rango : "";
+  nota.textContent = e.nota || "";
+  valor.textContent = e.valor;
+
+  let h = "<tr><th></th><th>τ1</th><th>τ2</th><th></th></tr>";
+  e.tabla.forEach((fila, i) => {
+    const listo = finDe[i] <= k;
+    h += `<tr class="${i === e.ind ? "on" : ""}"><td>I${i + 1}</td>` +
+      fila.map((c, j) => `<td class="${i === e.ind && j === e.trato ? "on" : ""}">${(i > e.ind && c === "—") ? "" : c}</td>`).join("") +
+      `<td>${listo ? `<a href="${IND[i].url}" target="_blank">calculadora ↗</a>` : ""}</td></tr>`;
+  });
+  tabla.innerHTML = h;
+
+  document.querySelectorAll("#lista [data-i]").forEach(d => {
+    const i = +d.dataset.i;
+    d.classList.toggle("on", i === k);
+    d.classList.toggle("hecho", i < k);
+  });
+  const on = document.querySelector("#lista .on");
+  if (on) on.scrollIntoView({ block: "nearest" });
+}
+ir(0);
+</script>
+{% endblock %}

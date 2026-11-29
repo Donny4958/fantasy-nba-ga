@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Equipos{% endblock %}
+{% block cuerpo %}
+<p class="m">El número del equipo es <b>B</b> y el número del jugador es el que se escribe en P<sub>a</sub> o P<sub>b</sub>.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">
+{% for e in equipos %}
+  <div class="card" {% if e.nuestro %}style="border:2px solid #2f5bd3"{% endif %}>
+    <h3>{{ e.id }} · {{ e.nombre }}</h3>
+    <table>
+      {% for num, nom in e.jugadores %}<tr><td class="num m">{{ num }}</td><td>{{ nom }}</td></tr>{% endfor %}
+    </table>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

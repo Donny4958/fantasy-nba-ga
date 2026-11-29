@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block titulo %}Calculadora{% endblock %}
+{% block cuerpo %}
+<form method="get" class="card">
+  <input type="hidden" name="liga" value="{{ liga_k }}">
+  <table>
+    <tr><th></th><th>B (rival)</th><th>P<sub>a</sub> damos (ej. 2,5)</th><th>P<sub>b</sub> recibimos (ej. 7)</th></tr>
+    {% for t in form.tratos %}
+    <tr><td><b>τ{{ loop.index }}</b></td>
+      <td><input name="b{{ loop.index }}" value="{{ t.b }}" size="4"></td>
+      <td><input name="dar{{ loop.index }}" value="{{ t.dar }}" size="12"></td>
+      <td><input name="rec{{ loop.index }}" value="{{ t.rec }}" size="12"></td></tr>
+    {% endfor %}
+  </table>
+  <p>
+    w<sub>c</sub> <input name="w_c" value="{{ form.w_c }}" size="3">
+    &nbsp; α<sub>p</sub> <input name="alpha_p" value="{{ form.alpha_p }}" size="4">
+    &nbsp; λ <input name="lambda" value="{{ form.lambda }}" size="3">
+    &nbsp; <button>Calcular</button> &nbsp; <a href="/calculadora" class="m">limpiar</a>
+  </p>
+  <p class="m">1 o 2 tratos, con rivales distintos. Los números son los del módulo Equipos de la liga elegida arriba.</p>
+</form>
+
+{% for e in errores %}<div class="card bad">{{ e }}</div>{% endfor %}
+
+{% if pasos %}
+{% set a = pasos.alpha %}
+<h2>0 · Pesos y sesgos</h2>
+<div class="card f">Días evaluados: semanas {{ a.w_c }} a {{ a.ult }}   ·   playoffs W<sub>p</sub> = { {{ a.playoff }} }
+n<sub>p</sub> = {{ a.n_p }},  n<sub>n</sub> = {{ a.n_n }}
+α<sub>n</sub> = (n<sub>p</sub> + n<sub>n</sub> − α<sub>p</sub>·n<sub>p</sub>) / n<sub>n</sub> = {{ a.datos }} = <span class="r">{{ a.valor }}</span>
+
+Sesgos θ: r = {{ a.theta.sesgo_r }}, ρ = {{ a.theta.sesgo_rho }} (ρ = {{ a.theta.sesgo_rho_ult }} para los 4 últimos: equipos {{ a.ultimos4 or '—' }}), κ = {{ a.theta.sesgo_kappa }}, η = {{ a.theta.sesgo_eta }}, a = {{ a.theta.sesgo_a }}</div>
+
+{% for t in pasos.tratos %}
+<h2>{{ t.j }} · Trato τ{{ t.j }} = (B={{ t.b }}, P<sub>a</sub>={ {% for k, nom in t.dar %}{{ k }}{% if not loop.last %}, {% endif %}{% endfor %} }, P<sub>b</sub>={ {% for k, nom in t.rec %}{{ k }}{% if not loop.last %}, {% endif %}{% endfor %} })</h2>
+<div class="card f"><span class="m">Damos:     </span>{% for k, nom in t.dar %}{{ k }} {{ nom }}{% if not loop.last %} · {% endif %}{% endfor %}
+<span class="m">Recibimos: </span>{% for k, nom in t.rec %}{{ k }} {{ nom }}{% if not loop.last %} · {% endif %}{% endfor %}{% if t.bajas_a or t.bajas_b %}
+<span class="m">Bajas:     </span>{% if t.bajas_a %}nosotros → {{ t.bajas_a|join(', ') }}  {% endif %}{% if t.bajas_b %}rival → {{ t.bajas_b|join(', ') }}{% endif %}{% endif %}
+
+<b>Nuestra ganancia G{{ t.j }}</b>   (S(T<sub>a</sub>) = {{ t.S_a_antes }} → S(T<sub>a</sub>') = {{ t.S_a_despues }})
+l<sub>a,d</sub> = L(T<sub>a</sub>',d) − L(T<sub>a</sub>,d)   (alineación de cada día)
+G{{ t.j }} = α<sub>n</sub>·Σ<sub>d∉Wp</sub> l<sub>a,d</sub> + α<sub>p</sub>·Σ<sub>d∈Wp</sub> l<sub>a,d</sub>
+   = {{ t.ga_datos }}
+   = <span class="r {{ 'ok' if t.ga_ok else 'bad' }}">{{ t.ga }}</span>   {{ '✓ cumple G > 0' if t.ga_ok else '✗ viola G > 0' }}
+
+<b>Lo que el rival cree ganar R{{ t.j }} = ĝ<sub>b</sub>(τ{{ t.j }})</b>   (ρ = {{ t.rho }}{{ ', va en los 4 últimos' if t.ultimo }})
+R{{ t.j }} = Σ<sub>d</sub> λ<sub>w</sub>·[L̂(T<sub>b</sub>',d) − L̂(T<sub>b</sub>,d)] + A − κ·D − η·Q
+   = {{ t.gh_datos }}
+   = {{ t.gh_datos2 }}
+   = <span class="r {{ 'ok' if t.gh_ok else 'bad' }}">{{ t.gh }}</span>
+<span class="m">  L̂ con p̂ = (1 − r)·p + r·p̄(15 días) · λ<sub>w</sub> = e<sup>−ρ(w − w_c)</sup> · A = a·(fama recibida − fama entregada) · D = aporte de sus titulares que entrega · Q = | |P<sub>a</sub>| − |P<sub>b</sub>| |
+  Sin sesgos (g<sub>b</sub> real) sería {{ t.gb }}.</span></div>
+<details class="card"><summary class="m">Detalle por semana de τ{{ t.j }}</summary>
+  <table style="margin-top:8px">
+    <tr><th>w</th><th class="num">L(T<sub>a</sub>,w)</th><th class="num">L(T<sub>a</sub>',w)</th><th class="num">l<sub>a,w</sub></th><th class="num">α</th></tr>
+    {% for s in t.semanas %}
+    <tr {% if s.playoff %}style="background:#fff4e0"{% endif %}><td>{{ s.w }}</td><td class="num">{{ s.antes }}</td>
+      <td class="num">{{ s.despues }}</td><td class="num">{{ s.l }}</td><td class="num m">{{ s.alfa }}</td></tr>
+    {% endfor %}
+  </table>
+</details>
+{% endfor %}
+
+{% if pasos.ambos %}
+<h2>3 · Riesgo: aceptan los dos tratos</h2>
+<div class="card f">G<sub>ambos</sub> = g<sub>a</sub><sup>w</sup> con τ1 y τ2 aplicados juntos = {{ pasos.ambos.datos }} = <span class="r">{{ pasos.ambos.G }}</span>
+P = max(0, −G<sub>ambos</sub>) = {{ pasos.ambos.P_datos }} = <span class="r">{{ pasos.ambos.P }}</span></div>
+{% endif %}
+
+<h2>Resultado</h2>
+<div class="card f"><b>f₁</b> = G1 + G2 − λ·P
+   = {{ pasos.f1.datos }}
+   = <span class="r">{{ pasos.f1.valor }}</span>
+
+<b>f₂</b> = mín(R1, R2)
+   = {{ pasos.f2.datos }}
+   = <span class="r">{{ pasos.f2.valor }}</span>
+
+<b>CV</b> = viol(G1) + viol(G2) + viol(f₂),   viol(x) = 0 si x > 0, si no −x
+   = {{ pasos.cv.datos }}
+   = <span class="r">{{ pasos.cv.valor }}</span>
+
+<b>Factible:</b> <span class="r {{ 'ok' if pasos.factible else 'bad' }}">{{ 'Sí' if pasos.factible else 'No' }}</span></div>
+{% endif %}
+{% endblock %}

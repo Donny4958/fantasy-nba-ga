@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block titulo %}Resultados{% endblock %}
+{% block cuerpo %}
+{% if not carpetas %}
+<div class="card">Todavía no hay resultados. Corre en la terminal: <code>python correr.py --rapido</code> (prueba) o <code>python correr.py</code> (completo).</div>
+{% else %}
+<style>
+  .tabla td,.tabla th{padding:5px 10px;border-bottom:1px solid #eef0f4;font-size:13px}
+  .graf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  svg text{font:10px system-ui,sans-serif;fill:#667085}
+  .sel{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  select{font:inherit;padding:5px 8px;border:1px solid #cfd5e1;border-radius:6px}
+</style>
+
+<form class="card sel" method="get">
+  <label>Ejecución <select name="carpeta" onchange="this.form.submit()">
+    {% for c in carpetas %}<option {{ 'selected' if c==carpeta }}>{{ c }}</option>{% endfor %}</select></label>
+  <label>Configuración <select name="config" onchange="this.form.submit()">
+    {% for c in configs %}<option {{ 'selected' if c==config }}>{{ c }}</option>{% endfor %}</select></label>
+  <span class="m">N = {{ conf.n }} · generaciones = {{ conf.generaciones }} · semillas = {{ conf.semillas }} ·
+    p<sub>c</sub> = {{ conf.p_cruza }} · p<sub>m</sub> = {{ conf.p_mutacion }} · w<sub>c</sub> = {{ conf.w_c }}{% if conf.demo %} · DEMO{% endif %}</span>
+</form>
+
+<h2>Hipervolumen final</h2>
+<div class="card" style="overflow-x:auto">
+<table class="tabla">
+  {% if estad %}<tr>{% for k in estad[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr>{% endif %}
+  {% for e in estad %}
+  <tr {% if e.config==config %}style="background:#eef3ff"{% endif %}>
+    {% for k, v in e.items() %}<td class="{{ 'num' if k != 'config' }}">{% if k == 'config' and v in configs %}<a href="?carpeta={{ carpeta }}&config={{ v }}">{{ v }}</a>{% else %}{{ v }}{% endif %}</td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+<p class="m">Hipervolumen con punto de referencia (0, 0): área de ganancia positiva para nosotros (f₁) y para el rival (f₂) que cubre el frente. Más es mejor.
+Las líneas base usan el mismo número de evaluaciones que NSGA-II. p = Mann-Whitney unilateral (NSGA-II mayor).</p>
+</div>
+
+{% if sens %}
+<h2>Sensibilidad de θ y λ (liga 1)</h2>
+<div class="card"><table class="tabla">
+  <tr>{% for k in sens[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr>
+  {% for e in sens %}<tr>{% for k, v in e.items() %}<td class="{{ 'num' if k != 'variante' }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+<p class="m">Robustez: % de las soluciones del frente con θ base que siguen siendo factibles si el rival tiene esa variante de sesgos.</p></div>
+{% endif %}
+
+<div class="graf">
+  <div class="card"><h3>Hipervolumen por generación · {{ config }}</h3><div id="g1"></div>
+    <p class="m">Líneas delgadas: cada semilla de NSGA-II. Gruesa: promedio. Punteada: promedio final de la búsqueda aleatoria.</p></div>
+  <div class="card"><h3>Frentes finales (f₁ vs f₂) · {{ config }}</h3><div id="g2"></div>
+    <p class="m">Puntos: soluciones del frente final de cada semilla. Rellenos: no dominados entre todas las semillas.</p></div>
+</div>
+<div class="graf"><div class="card"><h3>% de factibles por generación · {{ config }}</h3><div id="g3"></div><p class="m">Promedio de NSGA-II en grueso.</p></div><div></div></div>
+
+<h2>Mejores soluciones (no dominadas entre todas las semillas) · {{ config }}</h2>
+<div class="card">
+<table class="tabla">
+  <tr><th class="num">f₁</th><th class="num">f₂</th><th>Tratos (B; Pa; Pb)</th><th>Semilla</th><th>Origen</th><th></th></tr>
+  {% for f in nd %}
+  <tr><td class="num"><b>{{ f.f1 }}</b></td><td class="num"><b>{{ f.f2 }}</b></td><td class="f">{{ f.tratos }}</td>
+    <td>{{ f.semilla }}</td><td class="m">{{ f.origen }}</td><td><a href="{{ f.url }}" target="_blank">calculadora ↗</a></td></tr>
+  {% endfor %}
+</table>
+</div>
+
+<script>
+const GENS = {{ gens|tojson }};
+const FR = {{ frente|tojson }};
+const ND = new Set({{ nd|map(attribute='tratos')|list|tojson }});
+
+function eje(W, H, pad, xmin, xmax, ymin, ymax, xl, yl) {
+  const X = v => pad + (v - xmin) / ((xmax - xmin) || 1) * (W - pad - 10);
+  const Y = v => H - pad + 6 - (v - ymin) / ((ymax - ymin) || 1) * (H - pad - 4);
+  let s = `<line x1="${pad}" y1="${H - pad + 6}" x2="${W - 10}" y2="${H - pad + 6}" stroke="#c9ced6"/>
+           <line x1="${pad}" y1="2" x2="${pad}" y2="${H - pad + 6}" stroke="#c9ced6"/>`;
+  for (let i = 0; i <= 4; i++) {
+    const vy = ymin + (ymax - ymin) * i / 4, vx = xmin + (xmax - xmin) * i / 4;
+    s += `<text x="2" y="${Y(vy) + 3}">${Math.round(vy).toLocaleString()}</text>`;
+    s += `<text x="${X(vx) - 8}" y="${H - pad + 20}">${Math.round(vx).toLocaleString()}</text>`;
+  }
+  s += `<text x="${W / 2}" y="${H - 2}">${xl}</text><text x="${pad + 4}" y="12">${yl}</text>`;
+  return { X, Y, s };
+}
+
+function curva(div, campo, yl, conBase) {
+  const W = 540, H = 260, pad = 52;
+  const ns = GENS.filter(g => g.algoritmo === "nsga2");
+  const sem = [...new Set(ns.map(g => g.semilla))];
+  const maxg = Math.max(...ns.map(g => +g.gen));
+  const vals = ns.map(g => +g[campo]).filter(v => !isNaN(v));
+  const base = GENS.filter(g => g.algoritmo === "aleatorio");
+  const finales = {};
+  base.forEach(g => { finales[g.semilla] = +g[campo]; });
+  const fb = Object.values(finales), mb = fb.length ? fb.reduce((a, b) => a + b, 0) / fb.length : null;
+  const ymax = Math.max(1, ...vals, mb || 0);
+  const e = eje(W, H, pad, 0, maxg, 0, ymax, "generación", yl);
+  let s = e.s;
+  sem.forEach(k => {
+    const pts = ns.filter(g => g.semilla === k).map(g => `${e.X(+g.gen)},${e.Y(+g[campo] || 0)}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="#9db4ea" stroke-width="1"/>`;
+  });
+  const prom = [];
+  for (let gi = 0; gi <= maxg; gi++) {
+    const v = ns.filter(g => +g.gen === gi).map(g => +g[campo] || 0);
+    if (v.length) prom.push(`${e.X(gi)},${e.Y(v.reduce((a, b) => a + b, 0) / v.length)}`);
+  }
+  s += `<polyline points="${prom.join(" ")}" fill="none" stroke="#2f5bd3" stroke-width="2.5"/>`;
+  if (conBase && mb !== null)
+    s += `<line x1="${pad}" x2="${W - 10}" y1="${e.Y(mb)}" y2="${e.Y(mb)}" stroke="#b54708" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  document.getElementById(div).innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%">${s}</svg>`;
+}
+
+function dispersion() {
+  const W = 540, H = 300, pad = 52;
+  if (!FR.length) { document.getElementById("g2").innerHTML = '<p class="m">Sin soluciones factibles.</p>'; return; }
+  const f1 = FR.map(f => +f.f1), f2 = FR.map(f => +f.f2);
+  const e = eje(W, H, pad, Math.min(0, ...f1), Math.max(...f1), Math.min(0, ...f2), Math.max(...f2), "f₁ (nuestra ganancia)", "f₂");
+  let s = e.s;
+  FR.forEach(f => {
+    const nd = ND.has(f.tratos);
+    s += `<circle cx="${e.X(+f.f1)}" cy="${e.Y(+f.f2)}" r="${nd ? 5 : 3.5}" fill="${nd ? "#2f5bd3" : "white"}" stroke="#2f5bd3">
+            <title>f1 ${f.f1} · f2 ${f.f2} · semilla ${f.semilla}\n${f.tratos}</title></circle>`;
+  });
+  document.getElementById("g2").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%">${s}</svg>`;
+}
+
+curva("g1", "hipervolumen", "hipervolumen", true);
+curva("g3", "pct_factibles", "% factibles", false);
+dispersion();
+</script>
+{% endif %}
+{% endblock %}

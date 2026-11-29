@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Fantasy NBA · {% block titulo %}{% endblock %}</title>
+<style>
+  body{margin:0;font:14px/1.5 system-ui,"Segoe UI",sans-serif;background:#f6f7f9;color:#1d2433}
+  nav{background:#1d2433;padding:0 24px;display:flex;gap:4px;align-items:center}
+  nav a{color:#cfd5e1;text-decoration:none;padding:12px 14px;font-weight:600}
+  nav a.on{color:#fff;border-bottom:3px solid #5b8def}
+  nav .demo{color:#f5c06b;font-size:12px}
+  main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
+  .card{background:#fff;border:1px solid #e3e6eb;border-radius:10px;padding:12px 16px;margin-bottom:14px}
+  h2{font-size:16px;margin:22px 0 8px} h3{font-size:14px;margin:0 0 8px}
+  table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+  td,th{padding:3px 10px 3px 0;text-align:left} th{color:#667085;font-size:12px}
+  .num{text-align:right}
+  .f{font-family:Consolas,"Cascadia Mono",monospace;font-size:13.5px;white-space:pre-wrap;line-height:1.7}
+  .f .r{font-weight:700} .ok{color:#1f8a5b} .bad{color:#c0392b} .m{color:#667085}
+  input{font:inherit;padding:5px 7px;border:1px solid #cfd5e1;border-radius:6px}
+  button{font:inherit;font-weight:600;background:#2f5bd3;color:#fff;border:0;border-radius:6px;padding:7px 16px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/equipos" class="{{ 'on' if request.path=='/equipos' }}">Equipos</a>
+  <a href="/calculadora" class="{{ 'on' if request.path=='/calculadora' }}">Calculadora</a>
+  <a href="/sorteo" class="{{ 'on' if request.path=='/sorteo' }}">Sorteo</a>
+  <a href="/resultados" class="{{ 'on' if request.path=='/resultados' }}">Resultados</a>
+  <a href="/guia" class="{{ 'on' if request.path=='/guia' }}">Cómo calcular</a>
+  <form method="get" style="margin-left:auto;display:flex;gap:8px;align-items:center">
+    {% if demo %}<span class="demo">MODO DEMO · datos inventados</span>{% endif %}
+    <select name="liga" onchange="this.form.submit()" style="font:inherit;padding:4px 6px;border-radius:6px">
+      {% for k, nom in opciones_liga %}<option value="{{ k }}" {{ 'selected' if k == liga_k }}>{{ nom }}</option>{% endfor %}
+    </select>
+  </form>
+</nav>
+<main>{% block cuerpo %}{% endblock %}</main>
+</body>
+</html>
