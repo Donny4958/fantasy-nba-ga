@@ -46,10 +46,10 @@ Ej.: $\{(B{=}4,\{x\},\{y,z\}),\ (B{=}9,\{u,v\},\{q\})\}$. Los puntos ganados son
 Tratos individuales: $N_1 = (K-1)\,s^2$, con $s = \sum_{j=1}^{m}\binom{R}{j}$.
 Conjuntos: todas las colecciones de $n \le k$ tratos con **jugadores disjuntos** (los míos entre sí; los de un mismo rival entre sí). Cota simple: $|\Omega| \le \sum_{n=1}^{k}\binom{N_1}{n}$.
 
-| Instancia | $K$ | $R$ | $m$ | $k$ | $|\Omega|$ (exacto, con disjuntez) |
-|---|---|---|---|---|---|
-| **Pequeña** | 4 | 8 | 1 | 2 | 192 + 15,456 = **15,648** |
-| **Realista** | 12 | 13 | 3 | 3 | ≈ **6.4 × 10¹⁶** (63,698,426,461,456,787) |
+| Instancia    | $K$ | $R$ | $m$ | $k$ | $\lvert\Omega\rvert$ (exacto, con disjuntez) |
+| ------------ | --- | --- | --- | --- | -------------------------------------------- |
+| **Pequeña**  | 4   | 8   | 1   | 2   | 192 + 15,456 = **15,648**                    |
+| **Realista** | 12  | 13  | 3   | 3   | ≈ **6.4 × 10¹⁶** (63,698,426,461,456,787)    |
 
 (Un solo trato, como en el artículo: 1,563,419.)
 
@@ -70,14 +70,14 @@ $$f_2(\mathcal{X}) = \min_{j}\ \hat g_{B_j}(\tau_j)$$
 ### 6. Restricciones
 *¿Qué la hace inválida? ¿Se puede violar con penalización?*
 
-| Restricción | Tipo | Manejo |
-|---|---|---|
-| $1 \le n \le 3$; $1 \le \lvert P_a^j\rvert, \lvert P_b^j\rvert \le 3$ | dura | reparación |
-| Mis jugadores disjuntos entre tratos; jugadores de un mismo rival disjuntos entre sus tratos | dura | reparación (quitar el repetido) |
-| Roster válido tras cada trato (tamaño 13, posiciones); el que recibe de más **suelta a sus peores** y eso cuenta en su ganancia | dura | reparación |
-| Las bajas de un trato no pueden ser jugadores de otro trato del conjunto | dura | reparación |
-| $g_a^w(\tau_j) > 0$ para todo $j$ (ningún trato me resta) | blanda | dominancia con restricciones |
-| $f_2 > 0$ (cada rival cree que gana) | blanda | dominancia con restricciones |
+| Restricción                                                                                                                     | Tipo   | Manejo                          |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------------------- |
+| $1 \le n \le 3$; $1 \le \lvert P_a^j\rvert, \lvert P_b^j\rvert \le 3$                                                           | dura   | reparación                      |
+| Mis jugadores disjuntos entre tratos; jugadores de un mismo rival disjuntos entre sus tratos                                    | dura   | reparación (quitar el repetido) |
+| Roster válido tras cada trato (tamaño 13, posiciones); el que recibe de más **suelta a sus peores** y eso cuenta en su ganancia | dura   | reparación                      |
+| Las bajas de un trato no pueden ser jugadores de otro trato del conjunto                                                        | dura   | reparación                      |
+| $g_a^w(\tau_j) > 0$ para todo $j$ (ningún trato me resta)                                                                       | blanda | dominancia con restricciones    |
+| $f_2 > 0$ (cada rival cree que gana)                                                                                            | blanda | dominancia con restricciones    |
 
 ### 7. Línea base
 *El método más tonto que puedan programar, y qué da.*

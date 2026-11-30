@@ -10,14 +10,14 @@ decidieron: Paul Cruz Gomez, Luis Andres Mendivil Aguilera
 La función objetivo depende del formato. Había que fijarlo para cerrar la [[Ficha ICC390]].
 
 ## Decisión
-| Aspecto | Valor |
-|---|---|
-| Liga | **Simulada** (no hay liga real; no se proponen tratos a humanos) |
-| Plataforma de referencia | **Sleeper**; los cambios se aplican **a mano** |
-| Puntuación | **Puntos H2H** |
-| Equipos | **12** |
-| Roster | 13 (supuesto; Sleeper lo hace configurable) |
-| Pesos de puntuación | **Parámetro $\mathbf{w}$ de la instancia**. Sleeper marca como default: puntos, rebote, asistencia, robo, tapón, pérdida, doble-doble, triple-doble, falta técnica y triples, pero no publica los valores |
+| Aspecto                  | Valor                                                                                                                                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Liga                     | **Simulada** (no hay liga real; no se proponen tratos a humanos)                                                                                                                                          |
+| Plataforma de referencia | **Sleeper**; los cambios se aplican **a mano**                                                                                                                                                            |
+| Puntuación               | **Puntos H2H**                                                                                                                                                                                            |
+| Equipos                  | **12**                                                                                                                                                                                                    |
+| Roster                   | 13 (supuesto; Sleeper lo hace configurable)                                                                                                                                                               |
+| Pesos de puntuación      | **Parámetro $\mathbf{w}$ de la instancia**. Sleeper marca como default: puntos, rebote, asistencia, robo, tapón, pérdida, doble-doble, triple-doble, falta técnica y triples, pero no publica los valores |
 
 ## Consecuencias
 - (+) Objetivo escalar por jugador, igual que el artículo.

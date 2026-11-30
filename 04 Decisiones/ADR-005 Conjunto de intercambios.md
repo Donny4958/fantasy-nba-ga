@@ -10,15 +10,15 @@ decidieron: Paul Cruz Gomez, Luis Andres Mendivil Aguilera
 El artículo busca **un** trato. Queremos proponer varios a la vez.
 
 ## Decisiones
-| Pregunta | Opción elegida | Alternativas descartadas |
-|---|---|---|
-| Forma de la solución | **Conjunto** de tratos | un trato; cadena de 3 equipos |
-| Máximo de tratos | **k = 3** | k = 2; uno por rival |
-| Jugadores por lado | **m = 3**, desiguales permitidos con bajas | solo iguales; m = 2 |
-| Disjuntez | **Solo jugadores disjuntos** (dos tratos pueden ir al mismo rival) | un trato por rival; reciclar jugadores |
-| Mismo rival dos veces | **(b) negociaciones separadas**: el rival evalúa cada trato por su cuenta | (a) fusionarlos en uno |
-| $f_1$ (mi ganancia) | **Suma de positivos − 2 × riesgos** (ver abajo) | suma pura; todos aceptan juntos; peor caso; esperada |
-| $f_2$ (rival) | **Mínimo** de la ganancia percibida entre tratos | suma; aceptación esperada |
+| Pregunta              | Opción elegida                                                            | Alternativas descartadas                             |
+| --------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Forma de la solución  | **Conjunto** de tratos                                                    | un trato; cadena de 3 equipos                        |
+| Máximo de tratos      | **k = 2**                                                                 | k = 3; Demasiados cambios                            |
+| Jugadores por lado    | **m = 2**, desiguales permitidos con bajas                                | solo iguales; m = 3                                  |
+| Disjuntez             | **Solo jugadores disjuntos** (dos tratos pueden ir al mismo rival)        | un trato por rival; reciclar jugadores               |
+| Mismo rival dos veces | **(b) negociaciones separadas**: el rival evalúa cada trato por su cuenta | (a) fusionarlos en uno                               |
+| $f_1$ (mi ganancia)   | **Suma de positivos − 2 × riesgos** (ver abajo)                           | suma pura; todos aceptan juntos; peor caso; esperada |
+| $f_2$ (rival)         | **Mínimo** de la ganancia percibida entre tratos                          | suma; aceptación esperada                            |
 
 ## Definición de $f_1$
 $$f_1(\mathcal{X}) = \sum_{j} g_a^w(\tau_j) \;-\; \lambda \sum_{S \subseteq \mathcal{X},\ |S| \ge 2} \max\!\big(0,\ -G_a^w(S)\big),\qquad \lambda = 2$$

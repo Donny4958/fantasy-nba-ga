@@ -35,13 +35,14 @@ fecha: 2026-11-04
 - Complemento cuantitativo: **backtest** con la temporada 2025-26 (proyección vs. puntos reales).
 
 ## 5. Riesgos
-| Riesgo | Prob. | Mitigación |
-|---|---|---|
-| Liga de categorías complica la función objetivo | Media | Empezar con liga de **puntos** (ESPN default) |
-| API de ESPN cambia o bloquea | Baja-media | Caché local; Yahoo como respaldo |
-| Ligas con veto / reglas anti-colusión | Media | Leer reglas; proponer solo tratos defendibles; no coludir entre nosotros |
-| Pocas observaciones reales | Alta | Backtest + simulación de rivales sintéticos |
-| Profesor: "¿por qué no exhaustivo?" | Alta | Ya respondido arriba (oráculo + extensiones) |
+| Riesgo                                          | Prob.      | Mitigación                                                               |
+| ----------------------------------------------- | ---------- | ------------------------------------------------------------------------ |
+| Liga de categorías complica la función objetivo | Media      | Empezar con liga de **puntos** (ESPN default)                            |
+| API de ESPN cambia o bloquea                    | Baja-media | Caché local; Yahoo como respaldo                                         |
+| Ligas con veto / reglas anti-colusión           | Media      | Leer reglas; proponer solo tratos defendibles; no coludir entre nosotros |
+| Pocas observaciones reales                      | Alta       | Backtest + simulación de rivales sintéticos                              |
+| Profesor: "¿por qué no exhaustivo?"             | Alta       | Ya respondido arriba (oráculo + extensiones)                             |
+|                                                 |            |                                                                          |
 
 ## 6. Consideración ética (breve)
 Explotar sesgos en un juego entre amigos es parte normal del "trading" de fantasy, pero conviene declararlo en el reporte y no usar información privada de otros managers.
