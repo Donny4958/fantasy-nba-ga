@@ -1,7 +1,7 @@
 # Intercambios en Fantasy NBA con sesgo a playoffs · NSGA-II
 
 Proyecto final de **ICC390 Cómputo Evolutivo**.
-Equipo NBA: Paul Cruz Gomez · Luis Andres Mendivil Aguilera.
+Equipo 5: Paul Cruz Gomez · Luis Andres Mendivil Aguilera.
 
 El algoritmo decide qué intercambios proponer (1 o 2 tratos, cada uno con un rival distinto y hasta
 3 jugadores por lado) para que nuestro equipo de fantasy sume más puntos, sobre todo en los playoffs
